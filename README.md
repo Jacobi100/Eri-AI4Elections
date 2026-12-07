@@ -247,7 +247,7 @@ before any real-world pilot. See [safety and limitations](docs/SAFETY_AND_LIMITA
 | Hausa, Igbo, Yoruba | Not supported or tested yet |
 | Screens | Every page checked from 320 to 1600 px wide, light and dark, in a test browser |
 | WCAG 2.2 AA | Not formally checked yet. The app is designed for keyboard use and follows the device's reduced-motion setting |
-| Slow connections | App pages load about 30 KB of CSS, 10 KB of scripts and up to four fonts of about 36 KB, before any photos. The Telegram bot replies in plain text |
+| Slow connections | The landing page downloads about 450 KB, photos and fonts included; browsers keep both for a week. App pages load about 30 KB of CSS, 10 KB of scripts and up to four fonts of about 36 KB, before any photos. The Telegram bot replies in plain text |
 
 ## Put it online
 

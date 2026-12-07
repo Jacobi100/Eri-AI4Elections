@@ -75,6 +75,8 @@ def install(app: FastAPI) -> None:
             response.headers["Permissions-Policy"] = "camera=(self), microphone=(), geolocation=()"
             if not request.url.path.startswith("/app/static"):
                 response.headers.setdefault("Cache-Control", "no-store")   # images set their own private caching
+            elif response.status_code == 200 and request.url.path.endswith((".woff2", ".webp", ".jpg")):
+                response.headers["Cache-Control"] = "public, max-age=604800"    # a week: saves visitors' data
         return response
 
 

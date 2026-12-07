@@ -4,7 +4,7 @@
 {% block main %}
 <div class="login-card">
 <figure class="login-photo">
- <img src="/app/static/img/{{ photo.src }}" alt="{{ t('login_photo_alt') }}" width="1280" height="853">
+ <picture><source media="(max-width: 859px)" srcset="/app/static/img/login-800.webp"><img src="/app/static/img/{{ photo.src }}" alt="{{ t('login_photo_alt') }}" width="1280" height="853"></picture>
  <figcaption><a href="{{ photo.source }}" rel="noopener noreferrer">{{ t('photo_by', who=photo.credit) }}</a>, <a href="{{ photo.licence_url }}" rel="license noopener noreferrer">{{ photo.licence }}</a></figcaption>
 </figure>
 <section class="login">

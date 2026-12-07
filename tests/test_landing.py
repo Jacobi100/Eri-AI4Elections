@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+import cv2
+import numpy as np
 import pytest
 from bs4 import BeautifulSoup
 
@@ -143,6 +145,20 @@ def test_photos_are_small_openly_licensed_and_credited(page):
         assert p["licence"].startswith("CC BY") and {p["source"], p["licence_url"]} <= links, slot
     sent = json.loads(BeautifulSoup(page.text, "html.parser").body["data-photos"])
     assert sent.keys() == PHOTOS.keys() and all(p["src"].startswith("/app/static/img/") for p in sent.values())
+
+
+def test_visitors_download_small_photos(web, page):  # noqa: F811
+    client = _client(web[0])
+    sent = json.loads(BeautifulSoup(page.text, "html.parser").body["data-photos"])
+    total = 0
+    for p in sent.values():
+        r = client.get(p["src"])
+        img = cv2.imdecode(np.frombuffer(r.content, np.uint8), cv2.IMREAD_COLOR)
+        assert r.status_code == 200 and img.shape[:2] == (420, 640) and b"EXIF" not in r.content
+        assert "max-age" in r.headers["cache-control"]
+        total += len(r.content)
+    assert total < 350_000
+    assert "max-age" not in page.headers["cache-control"]        # pages themselves are never cached
 
 
 def test_page_says_the_photo_stories_are_made_up(page):
