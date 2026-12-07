@@ -178,6 +178,6 @@ Set `ERI_PUBLIC_URL` (for example `http://127.0.0.1:8000`) so Telegram replies l
 How to deploy is in the [README](../README.md#put-it-online).
 
 - **Everything guests send is lost** when the site restarts or sleeps. That is fine here: it is deleted anyway.
-- **Limits** (`eri/api/main.py`): 12 checks a minute per guest, 120 a minute per address, 600 an hour in total; 60 new
+- **Limits** (`eri/api/main.py`): 12 checks a minute per guest, 120 a minute and 200 an hour per address, 600 an hour in total; 60 new
   guests per address in 10 minutes; 10 wrong keys per address in 10 minutes; 8 photos in line, searched one at a time.
   Photos: 15 MB, and 64 megapixels for JPEG or 25 for PNG and WebP. The counts are in memory, so run one worker.
