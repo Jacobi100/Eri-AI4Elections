@@ -220,14 +220,14 @@ losing recall or speed past ~3,000 items.
 2. **Close the learn loop (1–3 Dec).** A `confirm` decision adds the item to the archive under
    the reviewer's name via `Archive.add_item`; every addition goes to `audit_log`.
 3. **Telegram bot, next steps (2–4 Dec)**: buttons and Pidgin replies built (`feat/bot-review`); the
-   Pidgin strings wait for native-speaker review. Originally: add replies in
+   Pidgin strings were reviewed on 5 Dec (bot) and 7 Dec (web pages). Originally: add replies in
    Nigerian Pidgin (a per-user language choice, stored only as the reviewer's setting); video once
    item 6 exists; a link to the review screen once item 4 exists. Keep it thin. No phone numbers
    or profiles stored.
 4. **Web review UI (3–5 Dec):** built (`feat/web-review`, `eri/web/`): side-by-side view, top 5
    candidates, separate signals, confirm/reject, works without JavaScript and on a slow connection.
 5. **Multilingual caption/claim matching (4–6 Dec)**: built (`feat/claim-matching`, `eri/claims/`);
-   numbers wait for the native-speaker review of the Pidgin test texts. On the organisers'
+   Pidgin test texts reviewed 4 Dec; numbers in `docs/EVALUATION_REPORT.md`. On the organisers'
    `misinformation_claims_synthetic.jsonl`: TF-IDF baseline, then multilingual sentence
    embeddings; precision, recall, F1 and abstention rate **reported per language** (en, pcm
    first); abstain when unsure. Never output the claims' true/false labels as a verdict; they are

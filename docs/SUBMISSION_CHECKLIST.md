@@ -70,7 +70,8 @@ Tick items here as they land, in the same pull request as the work.
 - [x] README in the organisers' template, with the live address; details moved to `docs/GUIDE.md`
 - [ ] Demo video link added to the README
 - [ ] WCAG 2.2 AA check of the review screen (contrast, keyboard, screen reader), or leave it stated as not done
-- [ ] Pidgin screen strings (`eri/web/i18n/pcm.json`) and landing page (`eri/web/i18n/landing/pcm.json`) reviewed by a native speaker
+- [x] Pidgin screen strings (`eri/web/i18n/pcm.json`) and landing page (`eri/web/i18n/landing/pcm.json`) reviewed by
+      Ogundokun EL Mustapha Abimbola (Team Ẹ̀rí) on 7 Dec 2026
 - [x] Landing photos openly licensed and credited (`eri/web/landing.py`, page's Questions section)
 - [ ] Take photo tested with a real laptop and phone camera
 - [ ] Review screen screenshots approved by the team
