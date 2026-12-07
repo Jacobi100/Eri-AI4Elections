@@ -243,7 +243,7 @@ before any real-world pilot. See [safety and limitations](docs/SAFETY_AND_LIMITA
 | | Status |
 |---|---|
 | English | Web app, bot and caption matching |
-| Nigerian Pidgin | Web app, bot and caption matching. Bot replies were reviewed by a team member on 5 December 2026; the web pages are a draft awaiting native-speaker review |
+| Nigerian Pidgin | Web app, bot and caption matching. A team member reviewed the Pidgin in the bot (5 December 2026) and on the web pages (7 December 2026) |
 | Hausa, Igbo, Yoruba | Not supported or tested yet |
 | Screens | Every page checked from 320 to 1600 px wide, light and dark, in a test browser |
 | WCAG 2.2 AA | Not formally checked yet. The app is designed for keyboard use and follows the device's reduced-motion setting |
