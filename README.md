@@ -3,7 +3,7 @@
 > Shows Nigerian fact-checkers where a viral election photo was published before, even after it has been cropped,
 > captioned or flipped. **Track:** 1 | **Team:** Ẹ̀rí | **Status:** Prototype
 
-### **[Try it live: eri-topx.onrender.com](https://eri-topx.onrender.com)**
+*Live Url : https://eri-topx.onrender.com/
 
 No account needed: press **Continue as guest**. The site sleeps when nobody is using it, so the first visit may take
 about a minute to load.
