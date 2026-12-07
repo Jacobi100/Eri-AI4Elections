@@ -8,6 +8,8 @@ and what the named outlet reported, in neutral words: no verdict of our own, no 
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 CASES = [
     {"election": "Osun, Aug 2026", "outlet": "Dubawa", "key": "case1",
      "url": "https://dubawa.org/misleading-video-portraying-osun-voters-confrontation-with-military-officers-recycled/"},
@@ -29,6 +31,8 @@ CASES = [
 # news agency; no party logos, candidates or voter registers. An empty credit must be filled in before publishing.
 _COMMONS = "https://commons.wikimedia.org/wiki/File:"
 _BY_SA = {"licence": "CC BY-SA 4.0", "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"}
+IMG = Path(__file__).parent / "static" / "img"
+DEMO_W, DEMO_H = 640, 420          # W and H in static/landing.js
 PHOTOS = {
     "S-01": {"src": "voters-queue.jpg", "fx": .5, "fy": .5, "credit": "Jeremy Weate",
              "source": _COMMONS + "Kubwa_Voting.jpg",
@@ -49,6 +53,37 @@ PHOTOS = {
 
 
 def demo_photos() -> dict[str, dict]:
-    """What landing.js needs to draw each slot."""
-    return {k: {"src": f"/app/static/img/{p['src']}" if p["src"] else "", "fx": p["fx"], "fy": p["fy"],
-                "zoom": p.get("zoom", 1)} for k, p in PHOTOS.items()}
+    """What landing.js needs to draw each slot: the small copies, already cropped."""
+    return {k: {"src": f"/app/static/img/demo/{small_name(p)}" if p["src"] else "", "fx": .5, "fy": .5, "zoom": 1}
+            for k, p in PHOTOS.items()}
+
+
+def small_name(p: dict) -> str:
+    return Path(p["src"]).stem + ".webp"
+
+
+def make_small(folder: Path = IMG) -> None:
+    """Write the copies that visitors download. Run `python -m eri.web.landing` after changing PHOTOS."""
+    import cv2
+
+    def save(path: Path, img) -> None:
+        path.write_bytes(cv2.imencode(".webp", img, [cv2.IMWRITE_WEBP_QUALITY, 76])[1].tobytes())
+
+    (folder / "demo").mkdir(exist_ok=True)
+    for p in PHOTOS.values():
+        if not p["src"]:
+            continue
+        img = cv2.imread(str(folder / p["src"]))
+        h, w = img.shape[:2]
+        scale = max(DEMO_W / w, DEMO_H / h) * p.get("zoom", 1)
+        cw, ch = round(DEMO_W / scale), round(DEMO_H / scale)
+        x, y = round((w - cw) * p["fx"]), round((h - ch) * p["fy"])
+        save(folder / "demo" / small_name(p),
+             cv2.resize(img[y:y + ch, x:x + cw], (DEMO_W, DEMO_H), interpolation=cv2.INTER_AREA))
+    login = cv2.imread(str(folder / PHOTOS["S-01"]["src"]))         # the sign-in page on phones
+    save(folder / "login-800.webp",
+         cv2.resize(login, (800, round(800 * login.shape[0] / login.shape[1])), interpolation=cv2.INTER_AREA))
+
+
+if __name__ == "__main__":
+    make_small()
