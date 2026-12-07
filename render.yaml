@@ -9,6 +9,8 @@ services:
     autoDeployTrigger: checksPass
     buildCommand: pip install -r requirements.txt && python -m eri.demo build
     # One worker: the limits are counted in memory. The proxy options make cookies https-only behind Render's proxy.
+    # --proxy-headers is for the https scheme (secure cookies). The visitor's address for the limits comes from
+    # ERI_CLIENT_IP_HEADER below, not from X-Forwarded-For, which Render passes on as the sender wrote it.
     startCommand: uvicorn eri.api.main:app --host 0.0.0.0 --port $PORT --workers 1 --proxy-headers --forwarded-allow-ips='*' --no-access-log
     healthCheckPath: /healthz
     envVars:
@@ -22,6 +24,8 @@ services:
         value: "1"
       - key: ERI_SESSION_SECRET
         generateValue: true
+      - key: ERI_CLIENT_IP_HEADER           # set by Cloudflare, which sits in front of every Render service
+        value: true-client-ip
       # No ERI_REVIEWER_KEYS: the public site has guests only, so there is no key to guess.
       - key: OPENCV_IO_MAX_IMAGE_PIXELS     # a second limit inside OpenCV itself
         value: "64000000"
