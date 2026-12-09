@@ -1,23 +1,66 @@
+<div align="center">
+
 # Ẹ̀rí
 
-> Shows Nigerian fact-checkers where a viral election photo was published before, even after it has been cropped,
-> captioned or flipped. **Track:** 1 | **Team:** Ẹ̀rí | **Status:** Prototype
+### Old photos. New captions. Ẹ̀rí finds where they came from.
 
-*Live Url : https://eri-topx.onrender.com/
+Every Nigerian election, old photos return with new captions. Ẹ̀rí shows a fact-checker, in seconds, where a viral
+election photo was published before, even after it has been cropped, captioned, compressed or flipped.
 
-No account needed: press **Continue as guest**. The site sleeps when nobody is using it, so the first visit may take
-about a minute to load.
+**It gives evidence. A person decides.**
 
-![A flipped copy of a photo beside the archive image, with numbered matched points](docs/images/result-desktop.jpg)
+<br>
 
-*Result for a flipped test photo. Photo: Asokeretope, Wikimedia Commons, CC BY 4.0; resized, and the copy flipped and
-stamped TEST SAMPLE.*
+[**▶&nbsp; Try the live demo**](https://eri-topx.onrender.com) &nbsp;·&nbsp;
+[See the demo](#demo) &nbsp;·&nbsp;
+[Run it yourself](#how-to-run-it) &nbsp;·&nbsp;
+[Read the docs](#documentation)
 
-**Contents:** [Problem](#problem) · [What it does](#what-it-does-and-does-not-do) · [Demo](#demo) ·
-[Quick start](#quick-start) · [Commands](#commands) · [Data](#data) · [How it works](#how-it-works) ·
-[Results](#results) · [Safety](#safety-privacy-and-limitations) · [Languages](#accessibility-and-languages) ·
-[Put it online](#put-it-online) · [Documentation](#documentation) · [Team](#team-and-contributions) ·
-[Licence](#licence-and-acknowledgements)
+<br>
+
+![Track 1](https://img.shields.io/badge/AI4Elections_2026-Track_1-0b7a4b)
+![Problem 1B + 1D](https://img.shields.io/badge/problem-1B_%2B_1D-0b7a4b)
+![Status: prototype](https://img.shields.io/badge/status-prototype-orange)
+![Languages: English, Pidgin](https://img.shields.io/badge/languages-English_%7C_Pidgin-blue)
+![Licence: MIT](https://img.shields.io/badge/licence-MIT-lightgrey)
+
+</div>
+
+> **Track:** 1 | **Team:** Ẹ̀rí | **Status:** Prototype
+>
+> **Live site:** [eri-topx.onrender.com](https://eri-topx.onrender.com). Press **Continue as guest**; no account is
+> needed. The site sleeps when nobody is using it, so the first visit may take about a minute to load.
+
+---
+
+## Documentation
+
+| Document | What it covers |
+|---|---|
+| [Problem statement](docs/PROBLEM_STATEMENT.md) | The brief, the user and the need |
+| [Model card](docs/MODEL_CARD.md) | Method, evaluation, limits and oversight |
+| [Safety and limitations](docs/SAFETY_AND_LIMITATIONS.md) | Rules, risks and privacy |
+| [Datasheet](docs/DATASHEET.md) | The archive and other data |
+| [Evaluation report](docs/EVALUATION_REPORT.md) | Tests, results and failure cases |
+| [Guide](docs/GUIDE.md) | Collector, API, Telegram bot and review screen |
+| [Submission checklist](docs/SUBMISSION_CHECKLIST.md) | What is done and what is left |
+| [AGENTS.md](AGENTS.md) | Rules for contributors and AI agents |
+
+## Contents
+
+1. [Problem](#problem)
+2. [What it does (and does not do)](#what-it-does-and-does-not-do)
+3. [Demo](#demo)
+4. [How to run it](#how-to-run-it)
+5. [Data](#data)
+6. [How it works](#how-it-works)
+7. [Results](#results)
+8. [Safety, privacy and limitations](#safety-privacy-and-limitations)
+9. [Accessibility and languages](#accessibility-and-languages)
+10. [Team and contributions](#team-and-contributions)
+11. [Licence and acknowledgements](#licence-and-acknowledgements)
+
+---
 
 ## Problem
 
@@ -59,7 +102,7 @@ Every report carries this note: **This tool reports evidence. A person decides.*
 
 ## Demo
 
-- **Live site:** <https://eri-topx.onrender.com>
+- **Live site:** [eri-topx.onrender.com](https://eri-topx.onrender.com) (no account needed; the first visit can take about a minute while the site wakes up)
 - **Video (3 minutes or less):** `[fill in: link]`
 
 **Try this in two minutes**
@@ -77,7 +120,9 @@ The live site searches 24 sample photos, not the team's fact-check archive, and 
 [results](#results) below were measured on the full setup. In one test on 7 December 2026, the sample photos took about
 1 second each and an uploaded photo took 4 seconds.
 
-## Quick start
+## How to run it
+
+### Quick start: try it on your own computer
 
 You need Git and Python 3.11 or later. No keys or accounts are needed.
 
@@ -99,9 +144,7 @@ For caption matching by meaning as well as wording, download the language model 
 python -m eri.claims download
 ```
 
-## Commands
-
-**Run the full app with your own archive**
+### Run the full app with your own archive
 
 ```bash
 cp .env.example .env                    # set reviewer keys and a session secret; never commit .env
@@ -110,7 +153,7 @@ python -m eri.bot                       # Telegram bot; needs the API running an
 python -m eri.retention                 # deletes uploads older than 24 hours; schedule it hourly
 ```
 
-**Build and search an archive**
+### Build and search an archive
 
 ```bash
 python -m eri.collect --since 2023-01-01 --max-articles 300 --out data --dry-run   # list only; then without --dry-run
@@ -119,7 +162,7 @@ python -m eri.cli query path/to/photo.jpg --archive data/archive
 python -m eri.claims query "Dem don move voting go next week"
 ```
 
-**Test and evaluate**
+### Test and evaluate
 
 ```bash
 pytest -q                               # offline; uses only synthetic and openly licensed images
@@ -128,6 +171,8 @@ python -m eval.run_claims_eval          # caption matching per language
 python -m eval.run_eval --archive data/archive --images data/images \
     --negatives data/negatives_src/images --sample 30      # needs a collected archive
 ```
+
+### Settings
 
 | Setting in `.env` | What it is for |
 |---|---|
@@ -139,6 +184,18 @@ python -m eval.run_eval --archive data/archive --images data/images \
 | `ERI_GUESTS` | `1` allows guests, on the sample archive only |
 
 The [guide](docs/GUIDE.md) covers collecting, the API, the Telegram bot and the review screen in detail.
+
+### Put it online
+
+`render.yaml` sets up a public site on [Render](https://render.com) with the sample archive and guest access only. The
+fact-check archive, reviewer keys and the Telegram bot stay off it.
+
+1. Merge to `main` and wait for CI to pass.
+2. In Render, choose **New > Blueprint**, select this repository, then **Deploy Blueprint**. No secrets need typing in.
+3. When it is live, open the address and press **Continue as guest**.
+
+Later merges go live once CI passes. The free plan sleeps after 15 minutes without visitors, so open the site a few
+minutes before a demo. Limits and other details are in the [guide](docs/GUIDE.md#public-site-limits).
 
 ## Data
 
@@ -248,31 +305,6 @@ before any real-world pilot. See [safety and limitations](docs/SAFETY_AND_LIMITA
 | Screens | Every page checked from 320 to 1600 px wide, light and dark, in a test browser |
 | WCAG 2.2 AA | Not formally checked yet. The app is designed for keyboard use and follows the device's reduced-motion setting |
 | Slow connections | The landing page downloads about 450 KB, photos and fonts included; browsers keep both for a week. App pages load about 30 KB of CSS, 10 KB of scripts and up to four fonts of about 36 KB, before any photos. The Telegram bot replies in plain text |
-
-## Put it online
-
-`render.yaml` sets up a public site on [Render](https://render.com) with the sample archive and guest access only. The
-fact-check archive, reviewer keys and the Telegram bot stay off it.
-
-1. Merge to `main` and wait for CI to pass.
-2. In Render, choose **New > Blueprint**, select this repository, then **Deploy Blueprint**. No secrets need typing in.
-3. When it is live, open the address and press **Continue as guest**.
-
-Later merges go live once CI passes. The free plan sleeps after 15 minutes without visitors, so open the site a few
-minutes before a demo. Limits and other details are in the [guide](docs/GUIDE.md#public-site-limits).
-
-## Documentation
-
-| Document | What it covers |
-|---|---|
-| [Problem statement](docs/PROBLEM_STATEMENT.md) | The brief, the user and the need |
-| [Model card](docs/MODEL_CARD.md) | Method, evaluation, limits and oversight |
-| [Safety and limitations](docs/SAFETY_AND_LIMITATIONS.md) | Rules, risks and privacy |
-| [Datasheet](docs/DATASHEET.md) | The archive and other data |
-| [Evaluation report](docs/EVALUATION_REPORT.md) | Tests, results and failure cases |
-| [Guide](docs/GUIDE.md) | Collector, API, Telegram bot and review screen |
-| [Submission checklist](docs/SUBMISSION_CHECKLIST.md) | What is done and what is left |
-| [AGENTS.md](AGENTS.md) | Rules for contributors and AI agents |
 
 ## Team and contributions
 
