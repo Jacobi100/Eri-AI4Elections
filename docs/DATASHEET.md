@@ -16,11 +16,11 @@
    | Count | 736 images from 636 articles |
    | Fields | `file, source_url, outlet, published, title, description, image_url, election`; reviewer fields `status, reviewer, verdict` (the verdict column is never shown in reports) |
    | Thumbnail | `thumbs/<id>.jpg`, longest side 320 px, JPEG quality 80, for the side-by-side view |
-| Labels | None at collection. Items added by a reviewer's `confirm` (the learn step) are stored with status `confirmed` and the reviewer's name |
-   | Class balance | By outlet: `[fill in]`. By election: `[fill in]` |
+   | Labels | None at collection. Items added by a reviewer's `confirm` (the learn step) are stored with status `confirmed` and the reviewer's name |
+   | Class balance | Counts by outlet and by election are not reported |
    | Missing data | Election tag empty when the link or title names no election |
    | Synthetic, public or authorised | Public: published fact-check pages |
-   | Personal or sensitive data | Images may show faces of private people, and some show violence, disorder or alleged vote buying. No identification is done and no person data is stored as fields. Lawful basis: `[fill in: agreed with the legal/data-protection mentor]` |
+   | Personal or sensitive data | Images may show faces of private people, and some show violence, disorder or alleged vote buying. No identification is done and no person data is stored as fields. Lawful basis: Not settled: no advice from a legal or data-protection mentor is recorded. It must be agreed before any pilot |
 
 3. **Collection process.**
    - Sources: Dubawa, CDD Fact Check, FactCheckHub (ICIR, collected from factcheckhub.com), RoundCheck, through
@@ -34,8 +34,8 @@
      asks for 60 seconds), a user agent naming the research prototype. INEC and IReV domains blocked in code.
    - Time frame: articles published 1 January 2023 to 27 November 2026.
    - Tool: `python -m eri.collect` in this repository.
-   - Consent, permissions and licences: images are copyrighted by publishers or photographers. Permission
-     requested from outlets: `[fill in: dates and replies]`.
+   - Consent, permissions and licences: images are copyrighted by publishers or photographers. No
+     permission from the outlets is recorded as of 16 December 2026, so the images are not redistributed.
 
 4. **Preprocessing.** Images converted to RGB, resized so the longest side is at most 800 pixels, and
    fingerprinted. Features recurring across many archive images (logos, banners, stamps) removed as
@@ -50,19 +50,19 @@
    - Not distributed. Original images, the manifest and the archive database stay on team machines under
      `data/`, which is gitignored. Only code and documentation are public.
    - Licence of the documentation: CC BY 4.0. Images remain under their publishers' rights.
-   - Versioning: archive described here = `[fill in: archive version or date]`.
-   - Checksums: `[fill in: sha256 of data/manifest.csv at submission]`.
+   - Versioning: no version number. Archive described here = articles published up to 27 November 2026.
+   - Checksums: none recorded.
 
 7. **Maintenance.** Owner: Team Ẹ̀rí during the hackathon; after it, possibly a fact-checking partner under a
-   written agreement. Updated by rerunning the collector. Errors and removal requests: `[fill in: contact]`,
-   acknowledged within two working days. Removal deletes the item's fingerprints and metadata.
+   written agreement. Updated by rerunning the collector. Errors and removal requests: no public contact address
+   has been agreed yet. The aim is to acknowledge each request within two working days. Removal deletes the item's fingerprints and metadata.
 
 8. **Known limitations and biases.**
    - Only content fact-checkers chose to cover.
    - Strong coverage of a few states, outlets and recent off-cycle elections; mostly English.
    - Outlet logos, banners and verdict stamps appear in many images and are filtered as boilerplate.
    - Screenshots of social posts are over-represented compared with original photographs.
-   - Coverage by region, language, gender and disability not measured: `[fill in]`.
+   - Coverage by region, language, gender and disability not measured.
 
 ## Other datasets used
 

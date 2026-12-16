@@ -1,7 +1,7 @@
 # Problem statement: Ẹ̀rí
 
 **Brief:** Track 1, AI and Trustworthy Electoral Information. Problem statement **1B (claim matching)**, extended
-from text to images and video, following **1D**'s principle of guiding verification rather than issuing a
+from text to images (video is planned, not built), following **1D**'s principle of guiding verification rather than issuing a
 fake/real verdict.
 
 **User:** fact-checkers and verification editors in the Nigerian Fact-Checkers' Coalition (Dubawa, CDD Fact
@@ -28,7 +28,7 @@ Recent cases, each caught by hand:
 day and during collation, when they can keep voters at home, provoke clashes or pre-empt official
 announcements. Every minute of manual tracing is a minute of spread.
 
-**What Ẹ̀rí does.** A fact-checker submits a suspicious image (later a video). Within seconds Ẹ̀rí shows whether
+**What Ẹ̀rí does.** A fact-checker submits a suspicious image. Within seconds Ẹ̀rí shows whether
 the same picture appears in an archive of published Nigerian fact-checks, even after cropping, captions,
 screenshots and compression: the source, date, the original side by side and each matching signal. The
 fact-checker confirms or rejects, and confirmed items strengthen the archive for the next election.
@@ -36,6 +36,6 @@ fact-checker confirms or rejects, and confirmed items strengthen the archive for
 **What it does not do.** It never says an item is true, false, fake or genuine, never alleges fraud, does no face
 recognition, monitors no private groups and takes no action by itself.
 
-**Success looks like:** `[fill in: measured time-to-trace with and without Ẹ̀rí for N fact-checkers or simulated
-cases]`; recall@1 on WhatsApp-style copies (currently 90% on a 30-image sample); zero false `strong` matches
-confirmed by human review.
+**Success looks like:** a shorter time to trace a photo with Ẹ̀rí than without it (not measured yet); high recall@1 on
+WhatsApp-style copies (currently 90% on a 30-image sample); zero false `strong` matches confirmed by human review
+(currently 1 in 174 unrelated images).

@@ -2,7 +2,7 @@
 
 > Organisers' template: `docs/05_templates/EVALUATION_REPORT_TEMPLATE.md`. This file is the "Evidence" item of
 > the submission package (metrics with test-set description, screenshots or recording, failure cases).
-> Numbers below are from the seed-0 run, negatives reviewed by the team on 2 Dec 2026; replace them with the final run before 13 December 2026.
+> Image numbers are from the seed-0 run, with negatives reviewed by the team on 2 Dec 2026. Claim numbers are from the run of 4 Dec 2026.
 
 ## 1. Objective and success criteria
 
@@ -60,8 +60,10 @@ Average query 0.73 s, max 7.71 s over 421 queries (the first query builds the de
 before the LSH shortlist.
 
 Confidence intervals: Wilson 95% intervals, computed by `eval/run_eval.py` for every rate (`*_ci`), shown in
-the table above. Ablations: `[fill in: without boilerplate suppression,
-without the spread check, without mirror search]`.
+the table above. Precision and F1 per degradation are in [MODEL_CARD.md](MODEL_CARD.md#evaluation), calculated from these counts.
+
+Ablations were not run, so the separate effect of boilerplate suppression, the spread check and the mirror search is
+not measured. Calibration was not measured either.
 
 ### Language slices: caption and claim matching
 
@@ -107,18 +109,21 @@ words, which favours the wording signal. The Pidgin and mixed rows were reviewed
 
 ## 5. Human-in-the-loop impact
 
-`[fill in: time to trace N cases with and without Ẹ̀rí; agreement of reviewer decisions with Ẹ̀rí's top candidate;
-matches per 1,000 queries that needed review]`
+Not measured. There was no timed comparison of tracing with and without Ẹ̀rí, so no time saving is claimed. Agreement
+between reviewers' decisions and Ẹ̀rí's top candidate, and the share of matches that need review, were not measured
+either. The plan is timed checks with fact-checkers on their own past cases.
 
 ## 6. Robustness
 
-Covered: the 8 degradations above. Not yet covered: heavy edits, collages, large overlays, AI-regenerated images,
-real WhatsApp re-shares (`[fill in: real pairs test, 5–10 viral copies against their originals]`), low bandwidth
-(`[fill in: Telegram on a slow connection]`).
+Covered: the 8 degradations above for images; paraphrase, typos and code-switching for claims. Not tested: heavy
+edits, collages, large overlays, AI-regenerated images, real WhatsApp re-shares paired with their originals, and
+Telegram or the web app on a slow connection.
 
 ## 7. Usability and accessibility testing
 
-`[fill in: participants (consented), tasks, findings; WCAG check of the review screen]`
+No usability test with participants was done, and no outside fact-checker has used the tool yet. The web pages were
+checked by the team in a test browser from 320 to 1600 px wide, light and dark. A formal WCAG 2.2 AA check was not
+done.
 
 ## 8. Failure cases
 
@@ -158,9 +163,17 @@ python -m eval.run_claims_eval             # test families only; writes data/cla
 ```
 
 Environment: Linux 6.18 under WSL2 (Windows), Python 3.14.4, Intel Core i5-7300U @ 2.60 GHz. Runtime: 0.73 s mean per query, 7.71 s max (421 queries);
-total wall time `[fill in]`.
+total wall time was not recorded.
 
 ## 10. Conclusion and next steps
 
-`[fill in]`. Real-world validation needs a partner fact-checking organisation, outlet permissions and a larger
+On this test, Ẹ̀rí ranked the right original first for 95% (92–97%) of altered copies, against 33% (27–39%) for image
+fingerprints alone. It is weakest on 70% centre crops (87%, 70–95%). For captions and claims it found the right known
+claim for 94% (87–98%) of rewordings, and for 88% (64–96%) of those in Nigerian Pidgin. One of 174 unrelated images got a
+wrong `strong`, so a person must check every match.
+
+The tests are small and the copies and rewordings are synthetic, so real results could differ. Next steps: a test on
+real viral copies, timed checks with fact-checkers, ablations and the fixes listed in section 8.
+
+Real-world validation needs a partner fact-checking organisation, outlet permissions and a larger
 set of real viral copies paired with their originals.

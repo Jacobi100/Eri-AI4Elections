@@ -23,7 +23,7 @@ Tick items here as they land, in the same pull request as the work.
 - [ ] Problem statement, at most one page: `docs/PROBLEM_STATEMENT.md`
 - [ ] Methodology: approach, data used, evaluation method (README "How it works" + `docs/EVALUATION_REPORT.md`)
 - [ ] Evidence: metrics with test-set description, screenshots or recording, failure cases: `docs/EVALUATION_REPORT.md`
-- [ ] Model card: `docs/MODEL_CARD.md`, every `[fill in]` resolved or stated as not done
+- [x] Model card: `docs/MODEL_CARD.md`, every `[fill in]` resolved or stated as not done
 - [ ] Safety and limitations: `docs/SAFETY_AND_LIMITATIONS.md`, signed statement
 - [ ] Datasheet: `docs/DATASHEET.md`, including checksum of the manifest
 - [ ] Demo video, 3 minutes or less

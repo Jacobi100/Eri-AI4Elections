@@ -2,30 +2,30 @@
 
 > Organisers' template: `docs/05_templates/MODEL_CARD.md` in
 > [Rise-Networks-AI-Labs/-AI4Elections-Hackathon](https://github.com/Rise-Networks-AI-Labs/-AI4Elections-Hackathon).
-> Carried over from `docs/model_card_v0.1.docx` (Part A). Items in `[fill in]` need measured numbers or a
-> team decision before submission on 13 December 2026. Do not claim anything here that is not in the build.
+> Carried over from `docs/model_card_v0.1.docx` (Part A). Anything not built, not measured or not agreed is
+> stated as such.
 
 ## Summary
 
 | Item | Detail |
 |---|---|
 | What it does | Given a suspicious election image, finds where the same picture appeared before in an archive of published Nigerian fact-checks, and shows the source, date and matching signals for a human to judge. Given a text (a caption, a forwarded message, a typed claim, in English or Nigerian Pidgin), shows which known claims it most resembles, or that it found no close match |
-| Track and problem statement | Track 1, AI and Trustworthy Electoral Information. 1B (claim matching), extended from text to images and video, following 1D's principle of guiding verification "rather than issuing a fake/real verdict" |
+| Track and problem statement | Track 1, AI and Trustworthy Electoral Information. 1B (claim matching), extended from text to images (video is planned, not built), following 1D's principle of guiding verification "rather than issuing a fake/real verdict" |
 | Type | Image matching: classical computer vision, no neural network. Claim matching: character n-gram TF-IDF plus a pretrained multilingual sentence-embedding model, used as published (no training or fine-tuning by the team) |
 | Components | pHash and dHash; an LSH index of ORB descriptors that shortlists candidates in large archives; ORB local features; brute-force matching with a ratio test; RANSAC homography and a plausibility check; suppression of features shared across many archive images; a spread check; a search of the mirrored image. Claim matching (`eri/claims/`): character 3–5-gram TF-IDF (wording similarity) and `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` run locally through ONNX Runtime (meaning similarity), against 207 known claim texts in 16 claim families |
 | Interfaces | FastAPI service with per-reviewer keys (`POST /submit` for images, `POST /claims/match` for text); Telegram bot (private chats, allow-listed reviewers, replies in English or Nigerian Pidgin by the reviewer's choice): a photo runs image matching, a text message runs claim matching, a photo with a caption runs both; Confirm and Reject buttons record the submitting reviewer's decision; web review screen at `/app` (sign-in with a reviewer key, or as a guest on the sample archive only; side-by-side evidence with numbered matched points, decisions by the submitting reviewer only, reports list, English or Pidgin); public landing page at `/` whose demo is a separate, simplified matcher in the visitor's browser, not this model |
-| Planned components | Video keyframe matching; an EC8A comparator on synthetic sheets only |
-| Version and date | 0.4 prototype, `[fill in: version and date at submission]` |
-| Authors | Team Ẹ̀rí. Lead: Mustopha Hammed. Second member: Ogundokun EL Mustapha Abimbola `[fill in: confirm organiser approval]` |
+| Planned components | Video keyframe matching; an EC8A comparator on synthetic sheets only. Neither is built |
+| Version and date | 0.4 prototype, 16 December 2026 |
+| Authors | Team Ẹ̀rí. Lead: Mustopha Hammed. Second member: Ogundokun EL Mustapha Abimbola |
 | Licence | Code MIT (`LICENSE`); documentation CC BY 4.0 |
-| Contact | `[fill in: team contact email agreed for the public repo]` |
+| Contact | No public contact address has been agreed yet |
 
 ## Intended use
 
 **Primary users:** fact-checkers and verification editors at Nigerian fact-checking organisations and newsrooms,
 especially in election-day situation rooms.
 
-**Intended task:** given a suspicious election image (later a video), show where similar media appeared before,
+**Intended task:** given a suspicious election image, show where similar media appeared before,
 with the source link, date and a side-by-side view, so a trained person can judge it faster.
 
 **Accepted images:** JPEG, PNG and WebP up to 15 MB; at most 64 megapixels for JPEG and 25 for PNG and WebP. JPEGs
@@ -73,15 +73,19 @@ two outlets are kept out of the negatives, because matching them is correct.
 
 | Slice (degradation) | n | Precision | Recall@1 | F1 | Notes |
 |---|---|---|---|---|---|
-| JPEG quality 35 | 30 | `[fill in]` | 100% (89–100%) | `[fill in]` | |
-| Half size | 30 | `[fill in]` | 97% (83–99%) | `[fill in]` | |
-| 70% centre crop | 30 | `[fill in]` | 87% (70–95%) | `[fill in]` | Weakest slice |
-| Caption bar | 30 | `[fill in]` | 97% (83–99%) | `[fill in]` | |
-| Phone screenshot frame | 30 | `[fill in]` | 93% (79–98%) | `[fill in]` | |
-| 5° rotation | 30 | `[fill in]` | 100% (89–100%) | `[fill in]` | |
-| Mirror | 30 | `[fill in]` | 100% (89–100%) | `[fill in]` | |
-| WhatsApp-style (crop, caption, shrink, JPEG) | 30 | `[fill in]` | 90% (74–97%) | `[fill in]` | Closest to real re-shares |
-| **All** | 240 | `[fill in]` | 95% (92–97%) (recall@5 96%) | `[fill in]` | Wrong match 1%; 0.73 s average query |
+| JPEG quality 35 | 30 | 100% (89–100%) | 100% (89–100%) | 1.00 | |
+| Half size | 30 | 97% (83–99%) | 97% (83–99%) | 0.97 | |
+| 70% centre crop | 30 | 96% (82–99%) | 87% (70–95%) | 0.91 | Weakest slice |
+| Caption bar | 30 | 100% (88–100%) | 97% (83–99%) | 0.98 | |
+| Phone screenshot frame | 30 | 97% (83–99%) | 93% (79–98%) | 0.95 | |
+| 5° rotation | 30 | 100% (89–100%) | 100% (89–100%) | 1.00 | |
+| Mirror | 30 | 100% (89–100%) | 100% (89–100%) | 1.00 | |
+| WhatsApp-style (crop, caption, shrink, JPEG) | 30 | 100% (88–100%) | 90% (74–97%) | 0.95 | Closest to real re-shares |
+| **All** | 240 | 99% (96–100%) | 95% (92–97%) (recall@5 96%) | 0.97 | Wrong match 1%; 0.73 s average query |
+
+Precision: the top match is the right image, among queries that got `strong` or `possible`. Precision and F1 are
+calculated from the recorded found and wrong-match counts of the same run (229 right and 3 wrong of 240). Every query
+here has its original in the archive; images that are not in it are measured below.
 
 | Negatives | n | Result |
 |---|---|---|
@@ -138,7 +142,7 @@ copies are never published.
 - **Geography:** strongest coverage of recent off-cycle elections (Ekiti 2026, Osun 2026, Anambra 2025, Edo and
   Ondo 2024). Regions with fewer fact-checks are under-represented, so their media is more often "not found".
 - **Content type:** screenshots of social posts are over-represented compared with original photographs.
-- `[fill in: disparities measured by election and by outlet]`
+- **By election and by outlet:** differences in accuracy were not measured.
 
 ## Uncertainty and abstention
 
@@ -182,12 +186,12 @@ copies are never published.
 
 ## Ethical and legal considerations
 
-- **Nonpartisan:** no persuasion, profiling or microtargeting features. Access is limited to verified
-  fact-checkers.
+- **Nonpartisan:** no persuasion, profiling or microtargeting features. Access to the fact-check
+  archive is limited to verified fact-checkers; guests get a sample archive only.
 - **Data protection (NDPA 2023):** uploads deleted after 24 hours unless a reviewer saves them; no face
   recognition; no phone numbers or profiles from bot users.
 - **Electoral-law constraints:** no access to INEC IReV or any live system; INEC and IReV domains are blocked in
-  code. EC8A work uses synthetic sheets only.
+  code. Nothing for EC8A sheets is built.
 - **Misuse risks:** using matches to discredit real incidents or attack opponents. Mitigations in
   [SAFETY_AND_LIMITATIONS.md](SAFETY_AND_LIMITATIONS.md).
 - **AI assistance:** parts of the code, research and documentation were produced with the help of Claude, an AI
@@ -196,11 +200,11 @@ copies are never published.
   claims) was drafted with Claude; the Pidgin and mixed drafts were reviewed by Ogundokun EL Mustapha Abimbola (Team Ẹ̀rí) on 4 Dec 2026 before any number
   was reported. The Telegram bot's Pidgin reply strings were also drafted with Claude and reviewed by the same
   team member on 5 Dec 2026. The web review screen, the landing page (including choosing and cropping its demo photos) and their tests were written with Claude;
-  the Pidgin screen and landing page strings, also drafted with Claude, were reviewed by Ogundokun EL Mustapha Abimbola (Team Ẹ̀rí) on 7 Dec 2026. `[fill in: any other AI tools used]`
+  the Pidgin screen and landing page strings, also drafted with Claude, were reviewed by Ogundokun EL Mustapha Abimbola (Team Ẹ̀rí) on 7 Dec 2026. The team has no other AI tool recorded.
 
 ## Maintenance
 
 - Maintained by Team Ẹ̀rí during the hackathon. After it, ownership may move to a fact-checking partner under a
   written agreement.
 - Thresholds are retuned only with evaluation numbers; any change updates this card in the same pull request.
-- Issues and removal requests: `[fill in: contact]`.
+- Issues and removal requests: no public contact address has been agreed yet; one is needed before any pilot.
