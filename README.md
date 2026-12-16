@@ -1,57 +1,22 @@
-<div align="center">
-
 # Ẹ̀rí
 
-### Old photos. New captions. Ẹ̀rí finds where they came from.
+**The problem.** At every recent Nigerian election, old photos come back with new captions and spread as live news.
+The copies are usually cropped, captioned or compressed, which defeats general reverse image search, and there is no
+shared, searchable memory of what Nigerian fact-checkers have already traced. So each photo is traced by hand while it
+keeps spreading.
 
-**Evidence-retrieval for Nigerian election fact-checkers.** Ẹ̀rí ("evidence" in Yoruba) shows a fact-checker, in
-seconds, where a viral election photo or claim has appeared before, even after it has been cropped, captioned,
-compressed or flipped, and lays the evidence out side by side.
-
-**It gives evidence. A person decides.**
-
-<br>
-
-[**▶&nbsp; Try the live demo**](https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net) &nbsp;·&nbsp;
-[Watch the video](#3-demo) &nbsp;·&nbsp;
-[Run it yourself](#4-quick-start) &nbsp;·&nbsp;
-[Read the docs](#documentation)
-
-<br>
-
-![Track 1](https://img.shields.io/badge/AI4Elections_2026-Track_1-0b7a4b)
-![Problem 1B + 1D](https://img.shields.io/badge/problem-1B_%2B_1D-0b7a4b)
-![Status: prototype](https://img.shields.io/badge/status-prototype-orange)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
-![Languages: English, Pidgin](https://img.shields.io/badge/languages-English_%7C_Pidgin-blue)
-![Licence: MIT](https://img.shields.io/badge/licence-MIT-lightgrey)
-
-</div>
-
-> Ẹ̀rí traces a viral election photo or claim back to where it appeared before. The aim is for fact-checkers to answer
-> in minutes instead of hours. **Track:** 1 | **Team:** Ẹ̀rí | **Status:** Prototype
+**The solution.** Ẹ̀rí ("evidence" in Yoruba) takes a suspicious photo or claim and, within seconds, shows where it has
+appeared before in its archive: the source, the date and the two pictures side by side, with the matching points
+marked. It gives evidence. A person decides.
 
 <img src="docs/images/result-desktop.jpg" alt="A Strong match report: the submitted copy and the archive original side by side, with numbered matched points on both">
 
 ---
 
-## Submission at a glance
+## Try it live
 
-Each item of the hackathon's minimum submission package
-([general rules](https://github.com/Rise-Networks-AI-Labs/-AI4Elections-Hackathon/blob/main/docs/01_technical_briefs/00_general_challenge_rules.md)),
-and where to find it.
-
-| Requirement | Where it is |
-|---|---|
-| Working prototype | Live on [Azure](https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net) and [Render](https://eri-topx.onrender.com); runs locally with [one command](#4-quick-start) |
-| Public repository, open licence | This fork of the hackathon template; code [MIT](LICENSE), documentation CC BY 4.0 |
-| Problem statement (≤ 1 page) | [docs/PROBLEM_STATEMENT.md](docs/PROBLEM_STATEMENT.md) |
-| Methodology | [How it works](#6-how-it-works) and the [model card](docs/MODEL_CARD.md) |
-| Evidence: metrics, screenshots, failure cases | [Results](#7-results) and the [evaluation report](docs/EVALUATION_REPORT.md) |
-| Model / system card | [docs/MODEL_CARD.md](docs/MODEL_CARD.md) |
-| Safety and limitations | [docs/SAFETY_AND_LIMITATIONS.md](docs/SAFETY_AND_LIMITATIONS.md) |
-| Datasheet | [docs/DATASHEET.md](docs/DATASHEET.md) |
-| Demo video (≤ 3 minutes) | [Demo](#3-demo) |
+- **Azure:** <https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net>
+- **Render:** <https://eri-topx.onrender.com> (backup; the first visit can take about a minute)
 
 ## Contents
 
