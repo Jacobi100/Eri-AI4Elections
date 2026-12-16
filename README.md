@@ -18,23 +18,6 @@ marked. It gives evidence. A person decides.
 - **Azure:** <https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net>
 - **Render:** <https://eri-topx.onrender.com> (backup)
 
-## Contents
-
-1. [Problem](#1-problem)
-2. [What it does (and does not do)](#2-what-it-does-and-does-not-do)
-3. [Demo](#3-demo)
-4. [Quick start](#4-quick-start)
-5. [Data](#5-data)
-6. [How it works](#6-how-it-works)
-7. [Results](#7-results)
-8. [Safety, privacy and limitations](#8-safety-privacy-and-limitations)
-9. [Accessibility and languages](#9-accessibility-and-languages)
-10. [Running the full system](#10-running-the-full-system)
-11. [Deployment](#11-deployment)
-12. [Judging criteria](#12-judging-criteria)
-13. [Roadmap](#13-roadmap)
-14. [Team and contributions](#14-team-and-contributions)
-15. [Licence and acknowledgements](#15-licence-and-acknowledgements)
 
 ---
 
