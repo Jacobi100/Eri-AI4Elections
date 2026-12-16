@@ -11,7 +11,7 @@ election photo was published before, even after it has been cropped, captioned, 
 
 <br>
 
-[**▶&nbsp; Try the live demo**](https://eri-topx.onrender.com) &nbsp;·&nbsp;
+[**▶&nbsp; Try the live demo**](https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net) &nbsp;·&nbsp;
 [See the demo](#demo) &nbsp;·&nbsp;
 [Run it yourself](#how-to-run-it) &nbsp;·&nbsp;
 [Read the docs](#documentation)
@@ -28,8 +28,12 @@ election photo was published before, even after it has been cropped, captioned, 
 
 > **Track:** 1 | **Team:** Ẹ̀rí | **Status:** Prototype
 >
-> **Live site:** [eri-topx.onrender.com](https://eri-topx.onrender.com). Press **Continue as guest**; no account is
-> needed. The site sleeps when nobody is using it, so the first visit may take about a minute to load.
+> **Try it live:**
+> - Azure (Rise Networks hackathon environment): <https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net>
+> - Render (backup): <https://eri-topx.onrender.com>
+>
+> Both run the sample archive of 24 openly licensed photos, with guest access only. Press **Continue as guest**; no
+> account is needed. The Render site sleeps when nobody is using it, so its first visit may take about a minute to load.
 
 ---
 
@@ -102,7 +106,7 @@ Every report carries this note: **This tool reports evidence. A person decides.*
 
 ## Demo
 
-- **Live site:** [eri-topx.onrender.com](https://eri-topx.onrender.com) (no account needed; the first visit can take about a minute while the site wakes up)
+- **Live site:** [Azure](https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net), or the [Render backup](https://eri-topx.onrender.com) (no account needed; the first visit to Render can take about a minute while the site wakes up)
 - **Video (3 minutes or less):** `[fill in: link]`
 
 **Try this in two minutes**
