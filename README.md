@@ -16,7 +16,7 @@ marked. It gives evidence. A person decides.
 ## Try it live
 
 - **Azure:** <https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net>
-- **Render:** <https://eri-topx.onrender.com> (backup; the first visit can take about a minute)
+- **Render:** <https://eri-topx.onrender.com> (backup)
 
 ## Contents
 
