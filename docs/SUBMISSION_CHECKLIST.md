@@ -18,13 +18,14 @@ Tick items here as they land, in the same pull request as the work.
 
 ## Minimum submission package (general rules)
 
-- [ ] Working prototype runs from the README on a clean clone (test it on a fresh machine or Codespace)
+- [x] Working prototype runs from the README on a clean clone (fresh clone of the public repo and a new virtual
+      environment, quick start followed as written, 17 Dec 2026; not yet on a second machine or Codespace)
 - [x] Public repo, open licence (code MIT in `LICENSE`; docs CC BY 4.0 stated in README)
-- [ ] Problem statement, at most one page: `docs/PROBLEM_STATEMENT.md`
-- [ ] Methodology: approach, data used, evaluation method (README "How it works" + `docs/EVALUATION_REPORT.md`)
-- [ ] Evidence: metrics with test-set description, screenshots or recording, failure cases: `docs/EVALUATION_REPORT.md`
+- [x] Problem statement, at most one page: `docs/PROBLEM_STATEMENT.md`
+- [x] Methodology: approach, data used, evaluation method (README "How it works" + `docs/EVALUATION_REPORT.md`)
+- [x] Evidence: metrics with test-set description, screenshots or recording, failure cases: `docs/EVALUATION_REPORT.md`
 - [x] Model card: `docs/MODEL_CARD.md`, every `[fill in]` resolved or stated as not done
-- [ ] Safety and limitations: `docs/SAFETY_AND_LIMITATIONS.md`, signed statement
+- [x] Safety and limitations: `docs/SAFETY_AND_LIMITATIONS.md`, signed statement (Mustopha Hammed, 17 Dec 2026)
 - [ ] Datasheet: `docs/DATASHEET.md`, including checksum of the manifest
 - [ ] Demo video, 3 minutes or less
 
@@ -92,5 +93,5 @@ Tick items here as they land, in the same pull request as the work.
 
 - [x] The archive is described as storing "small thumbnails"; no thumbnails are stored yet. Needed for the
       side-by-side view. (Built; run `python -m eri.cli thumbs` once on the existing archive.)
-- [ ] Hashed credentials, encrypted storage and second review are marked planned, not built.
-- [ ] `docs/model_card_v0.1.docx` is the earlier draft; the Markdown files in `docs/` now govern.
+- [x] Hashed credentials, encrypted storage and second review are marked planned, not built.
+- [x] `docs/model_card_v0.1.docx` is the earlier draft; the Markdown files in `docs/` now govern.

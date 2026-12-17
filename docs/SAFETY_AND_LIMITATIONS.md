@@ -100,4 +100,4 @@
 
 "This prototype is not approved for operational electoral deployment."
 
-Signed: `[team representative]`, `[date]`
+Signed: Mustopha Hammed (team lead, Team Ẹ̀rí), 17 December 2026
