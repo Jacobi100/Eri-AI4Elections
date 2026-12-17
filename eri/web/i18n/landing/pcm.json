@@ -1,5 +1,5 @@
 {
- "_review": "reviewed",
+ "_review": "reviewed, except foot_credits and foot_copy (added 17 Dec 2026, need native-speaker review)",
  "meta_title": "Ẹ̀rí: evidence for fact-checkers",
  "meta_description": "Ẹ̀rí dey help Nigerian fact-checkers find where election picture wey dey trend don show before. E dey show evidence. Na person dey decide.",
  "nav_how": "How e dey work",
@@ -113,9 +113,7 @@
  "q6": "E dey recognise face or read private chats?",
  "a6": "No. E no dey do face recognition, e no dey watch any group, and e dey see only wetin reviewer send.",
  "cta_title": "You get something to check?",
- "cta_text": "Ẹ̀rí na prototype for the #AI4Elections Hackathon 2026. Demo Day na 15–16 December.",
  "cta_demo": "Go back to the demo",
- "cta_contact": "You dey run fact-check desk? Find the team for Demo Day.",
  "yoruba_for": "Na Yoruba word for “evidence”.",
  "footer_pictures": "Na we form the captions, dates and records wey dey with the demo photos, as samples.",
  "js_searching": "I dey search",
@@ -161,5 +159,14 @@
  "a7": "Na for Nigeria dem snap dem. The people wey share dem under open licence na:",
  "hero_cta_guest": "Try am as guest",
  "who3_guest": "Dem fit try am as guest, for sample archive. Na only reviewers get the fact-check archive.",
- "a4_guest": "Anybody fit try am as guest for sample archive, without account. The full tool na for fact-checkers wey get reviewer key from the team."
+ "a4_guest": "Anybody fit try am as guest for sample archive, without account. The full tool na for fact-checkers wey get reviewer key from the team.",
+ "foot_explore": "Explore",
+ "foot_resources": "Resources",
+ "foot_project": "Project",
+ "foot_docs": "Guide",
+ "foot_card": "Model card",
+ "foot_safety": "Safety and limitations",
+ "foot_eval": "Evaluation report",
+ "foot_credits": "Who get the photos",
+ "foot_copy": "© 2026 Team Ẹ̀rí: Mustopha Hammed and EL Mustapha Abimbola. The code dey under MIT licence."
 }

@@ -11,7 +11,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from eri.web import views
-from eri.web.landing import CASES, PHOTOS
+from eri.web.landing import CASES, DOCS, PHOTOS
 from eri.wording import has_verdict_word
 from tests.test_web import _client, web  # noqa: F401  (web is a fixture)
 
@@ -107,7 +107,7 @@ def test_every_text_is_used(page):
     js = (STATIC / "landing.js").read_text(encoding="utf-8")
     for k in _landing("en"):
         if not k.startswith(("_", "case")) or k.startswith("cases"):
-            assert k == "_review" or f"t('{k}'" in html or f'tr("{k.removeprefix("js_")}"' in js, k
+            assert k == "_review" or k in dict(DOCS) or f"t('{k}'" in html or f'tr("{k.removeprefix("js_")}"' in js, k
     assert not re.search(r">\w+_\w+<", page.text)                       # no raw keys on the page
 
 
@@ -164,6 +164,21 @@ def test_visitors_download_small_photos(web, page):  # noqa: F811
 def test_page_says_the_photo_stories_are_made_up(page):
     assert "made-up samples, not the photos' real history" in _text(page)
     assert "drawn by code" not in _text(page)
-    assert not BeautifulSoup(page.text, "html.parser").footer.find_all("a")          # credits are under Questions
     js = (STATIC / "landing.js").read_text(encoding="utf-8")
     assert "TEST SAMPLE · NOT REAL NEWS" in js and js.count("stampSample(") == 3      # defined; copies; story
+
+
+def test_footer_is_complete_and_its_links_are_real(page):
+    soup = BeautifulSoup(page.text, "html.parser")
+    links = [a["href"] for a in soup.footer.find_all("a")]
+    assert len(soup.footer.find_all("nav")) == 3 and "#credits" in links
+    assert all(soup.select_one(h) for h in links if h.startswith("#"))
+    assert all(h.startswith(("#", "/", "https://github.com/")) for h in links)       # no invented contacts or accounts
+    docs = [h.split("/blob/main/")[1] for h in links if "/blob/main/" in h]
+    assert len(docs) == len(DOCS) and all((STATIC.parents[2] / d).is_file() for d in docs)
+
+
+def test_no_demo_day_lines_and_a_flat_hero(page):
+    assert "Demo Day" not in page.text
+    css = (STATIC / "landing.css").read_text(encoding="utf-8")
+    assert "radial-gradient" not in css and re.search(r"\.hero\{[^}]*background:var\(--bg\)", css)

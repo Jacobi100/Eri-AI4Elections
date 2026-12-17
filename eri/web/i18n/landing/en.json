@@ -113,9 +113,7 @@
  "q6": "Does it recognise faces or read private chats?",
  "a6": "No. It does no face recognition, watches no groups and sees only what a reviewer sends it.",
  "cta_title": "Got something to check?",
- "cta_text": "Ẹ̀rí is a prototype for the #AI4Elections Hackathon 2026. Demo Day is 15–16 December.",
  "cta_demo": "Back to the demo",
- "cta_contact": "Run a fact-check desk? Find the team at Demo Day.",
  "yoruba_for": "Yoruba for “evidence”.",
  "footer_pictures": "The captions, dates and records attached to the demo photos are made-up samples.",
  "js_searching": "Searching",
@@ -161,5 +159,14 @@
  "a7": "They were taken in Nigeria and are shared under open licences by:",
  "hero_cta_guest": "Try it as a guest",
  "who3_guest": "Welcome to try it as guests, on a sample archive. The fact-check archive is for reviewers only.",
- "a4_guest": "Anyone can try it as a guest on a sample archive, with no account. The full tool is for fact-checkers with a reviewer key from the team."
+ "a4_guest": "Anyone can try it as a guest on a sample archive, with no account. The full tool is for fact-checkers with a reviewer key from the team.",
+ "foot_explore": "Explore",
+ "foot_resources": "Resources",
+ "foot_project": "Project",
+ "foot_docs": "Guide",
+ "foot_card": "Model card",
+ "foot_safety": "Safety and limitations",
+ "foot_eval": "Evaluation report",
+ "foot_credits": "Photo credits",
+ "foot_copy": "© 2026 Team Ẹ̀rí: Mustopha Hammed and EL Mustapha Abimbola. Code under the MIT licence."
 }

@@ -28,7 +28,7 @@ from eri.retention import forget_guest
 
 from . import views
 from .i18n import LANGS, demo_strings, strings, translator
-from .landing import CASES, PHOTOS, demo_photos
+from .landing import CASES, DOCS, PHOTOS, REPO, demo_photos
 from .session import COOKIE, MAX_AGE, Session, Signer, csrf_ok
 
 log = logging.getLogger("eri.web")
@@ -157,6 +157,7 @@ def landing(request: Request):
         t=translator(lang, landing=True), lang=lang, js=demo_strings(lang), csrf=s.csrf if s else "", here="/",
         guests_on=api.guests_on(),
         fonts=request.app.state.web_fonts, cases=CASES, note=views.NOTE,
+        repo=REPO, docs=DOCS,
         photos=demo_photos(), credits=[p for p in PHOTOS.values() if p["src"] and p["credit"]]))
 
 
