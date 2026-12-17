@@ -70,6 +70,29 @@ def test_new_guests_per_address_are_limited(app):  # noqa: F811
     assert r.status_code == 429 and 'role="alert"' in r.text and "eri_signin" not in r.cookies
 
 
+def test_one_address_cannot_use_up_every_guests_hour(app):  # noqa: F811
+    app.GUEST_CHECKS_ADDRESS_HOUR.limit = 2
+    ada, obi = _guest(app), _guest(app)          # two guests behind the same address
+    assert _where(_send(ada, _png(scene(1)))).startswith("/app/reports/")
+    assert _where(_send(obi, _png(scene(1)))).startswith("/app/reports/")
+    assert _where(_send(ada, _png(scene(1)))) == "/app/check?e=err_wait"
+    assert len(app.GUEST_CHECKS_ALL._seen.get("all", ())) == 2      # the refused check took nothing from the rest
+
+
+def test_address_comes_from_the_edge_header_only_when_set(app, monkeypatch):  # noqa: F811
+    from starlette.requests import Request
+
+    def req(headers: dict) -> Request:
+        return Request({"type": "http", "client": ("10.0.0.1", 1),
+                        "headers": [(k.lower().encode(), v.encode()) for k, v in headers.items()]})
+    spoofed = {"X-Forwarded-For": "1.2.3.4", "True-Client-IP": "5.6.7.8"}
+    monkeypatch.setattr(app, "CLIENT_IP_HEADER", "")
+    assert app.address(req(spoofed)) == "10.0.0.1"        # no edge: a header the sender wrote is ignored
+    monkeypatch.setattr(app, "CLIENT_IP_HEADER", "true-client-ip")
+    assert app.address(req(spoofed)) == "5.6.7.8"
+    assert app.address(req({"X-Forwarded-For": "1.2.3.4"})) == "10.0.0.1"   # never X-Forwarded-For
+
+
 def test_wrong_keys_are_limited_on_the_page_and_the_api(web):  # noqa: F811
     mod, _ = web
     c = TestClient(mod.app)
@@ -195,6 +218,7 @@ def test_render_file_serves_only_the_sample_with_one_worker():
     assert "value: data/demo/archive" in text and "value: data/demo/uploads" in text
     assert "--workers 1" in text and "--proxy-headers" in text and "checksPass" in text
     assert "key: ERI_REVIEWER_KEYS" not in text and "data/archive" not in text
+    assert "key: ERI_CLIENT_IP_HEADER" in text and "value: true-client-ip" in text
 
 
 def test_sample_photos_are_searched_once_and_own_photos_always(app, monkeypatch):  # noqa: F811

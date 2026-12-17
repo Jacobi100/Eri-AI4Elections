@@ -61,6 +61,7 @@ UPLOADS.mkdir(parents=True, exist_ok=True)
 MAX_IN_LINE = 8                             # photo searches running or waiting; they run one at a time
 GUEST_CHECKS = Window(12, 60)               # per guest
 GUEST_CHECKS_ADDRESS = Window(120, 60)      # guests behind one address
+GUEST_CHECKS_ADDRESS_HOUR = Window(200, 3600)   # so one address can't use up the shared hour below
 GUEST_CHECKS_ALL = Window(600, 3600)        # all guests: caps what a day of uploads can fill
 GUEST_STARTS = Window(60, 600)              # new guests per address
 WRONG_KEYS = Window(10, 600)                # per address
@@ -116,9 +117,19 @@ def guests_on() -> bool:
     return guests.wanted() and archive.is_sample
 
 
+# A header set by the host's edge that holds the visitor's address and that a visitor cannot set themselves, such
+# as Cloudflare's True-Client-IP in front of Render (render.yaml). Leave it empty anywhere else: without such an
+# edge, anyone can send the header. X-Forwarded-For is never used: Render appends to it, so its first entry is
+# whatever the sender wrote.
+CLIENT_IP_HEADER = os.getenv("ERI_CLIENT_IP_HEADER", "").strip().lower()
+
+
 def address(request: Request) -> str:
-    """Only for the in-memory limits. Behind a proxy this comes from a header the sender can fake, so it slows
-    people down but is never proof of who they are."""
+    """Only for the in-memory limits, never proof of who someone is."""
+    if CLIENT_IP_HEADER:
+        value = request.headers.get(CLIENT_IP_HEADER, "").strip()
+        if value:
+            return value[:64]
     return request.client.host if request.client else ""
 
 
@@ -135,8 +146,11 @@ def key_owner(key: str, request: Request) -> str | None:
 
 def guest_may_check(who: str, request: Request) -> bool:
     """Count one check by a guest. Reviewers are not limited here."""
-    return not guests.is_guest(who) or (GUEST_CHECKS.add(who) and GUEST_CHECKS_ADDRESS.add(address(request))
-                                        and GUEST_CHECKS_ALL.add("all"))
+    if not guests.is_guest(who):
+        return True
+    where = address(request)
+    return (GUEST_CHECKS.add(who) and GUEST_CHECKS_ADDRESS.add(where) and GUEST_CHECKS_ADDRESS_HOUR.add(where)
+            and GUEST_CHECKS_ALL.add("all"))
 
 
 def reviewer(request: Request, x_api_key: str | None = Header(None)) -> str:
