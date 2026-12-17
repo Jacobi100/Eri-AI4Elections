@@ -526,6 +526,9 @@ const track = $("track"), stepBy = d => { const c = track.querySelector(".case")
 $("prev").addEventListener("click", () => stepBy(-1)); $("next").addEventListener("click", () => stepBy(1));
 track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); stepBy(1); } if (e.key === "ArrowLeft") { e.preventDefault(); stepBy(-1); } });
 
+/* the footer's credits link opens the answer it points to */
+document.querySelector('a[href="#credits"]').addEventListener("click", () => { $("credits").open = true; });
+
 /* ---------- nav location ---------- */
 const links = [...document.querySelectorAll(".links a")];
 const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.setAttribute("aria-current", l.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});

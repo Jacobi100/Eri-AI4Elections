@@ -23,6 +23,10 @@ CASES = [
      "url": "https://factcheck.thecable.ng/fact-check-images-alleging-disruption-of-edo-election-are-from-2019-2023-polls"},
 ]
 
+REPO = "https://github.com/Jacobi100/Eri-AI4Elections"
+DOCS = [("foot_docs", "GUIDE.md"), ("foot_card", "MODEL_CARD.md"), ("foot_safety", "SAFETY_AND_LIMITATIONS.md"),
+        ("foot_eval", "EVALUATION_REPORT.md")]
+
 # Demo photos, one per slot of SCENES in static/landing.js. The files are in static/img/ (under 200 KB each).
 #   src     "" keeps the drawn scene for that slot
 #   fx, fy  which part to keep when cropped to 640x420 (0 = left/top, 1 = right/bottom); zoom above 1 crops in further

@@ -207,7 +207,7 @@
    <details><summary>{{ t('q5') }}</summary><p>{{ t('a5') }} <span id="faqPhotos">{{ t('demo_on') }}</span></p></details>
    <details><summary>{{ t('q6') }}</summary><p>{{ t('a6') }}</p></details>
    {% if credits %}
-   <details><summary>{{ t('q7') }}</summary><p class="credits">{{ t('a7') }}
+   <details id="credits"><summary>{{ t('q7') }}</summary><p class="credits">{{ t('a7') }}
     {% for p in credits %}<a href="{{ p.source }}" rel="noopener">{{ p.credit }}</a> (<a href="{{ p.licence_url }}" rel="license noopener">{{ p.licence }}</a>){{ '; ' if not loop.last else '. ' }}{% endfor %}{{ t('photos_cropped') }}</p></details>
    {% endif %}
   </div>
@@ -217,21 +217,31 @@
 <section class="sec cta" aria-labelledby="cta-h">
  <div class="wrap rv">
   <h2 id="cta-h">{{ t('cta_title') }}</h2>
-  <p>{{ t('cta_text') }}</p>
   <div class="ctas">
    <a class="btn dark" href="/app">{% if guests_on %}{{ t('hero_cta_guest') }}{% else %}{{ t('sign_in') }}{% endif %}</a>
    <a class="btn ghost needs-js" href="#try">{{ t('cta_demo') }}</a>
   </div>
-  <p class="contact">{{ t('cta_contact') }}</p>
  </div>
 </section>
 </main>
 
-<footer>
+<footer class="foot">
  <div class="wrap">
-  <span><b>Ẹ̀rí</b>{{ t('yoruba_for') }}</span>
-  <span class="note">{{ note }}</span>
-  <span>{{ t('footer') }} {{ t('footer_pictures') }}</span>
+  <div class="foot-top">
+   <div><a class="foot-mark" href="/" lang="yo">Ẹ̀rí</a><p>{{ t('yoruba_for') }}</p></div>
+   <div class="foot-links">
+    <nav aria-labelledby="foot-1"><h2 id="foot-1">{{ t('foot_explore') }}</h2>
+     <a href="#story">{{ t('nav_how') }}</a><a class="needs-js" href="#try">{{ t('nav_try') }}</a><a href="#inside">{{ t('nav_features') }}</a><a href="#cases">{{ t('nav_cases') }}</a><a href="#faq">{{ t('nav_questions') }}</a></nav>
+    <nav aria-labelledby="foot-2"><h2 id="foot-2">{{ t('foot_resources') }}</h2>
+     {% for key, name in docs %}<a href="{{ repo }}/blob/main/docs/{{ name }}" rel="noopener">{{ t(key) }}</a>{% endfor %}</nav>
+    <nav aria-labelledby="foot-3"><h2 id="foot-3">{{ t('foot_project') }}</h2>
+     <a href="{{ repo }}" rel="noopener">GitHub</a><a href="https://github.com/Rise-Networks-AI-Labs/-AI4Elections-Hackathon" rel="noopener">#AI4Elections 2026</a><a href="#credits">{{ t('foot_credits') }}</a></nav>
+   </div>
+  </div>
+  <div class="foot-end">
+   <p class="note">{{ note }}</p>
+   <small><span>{{ t('footer') }} {{ t('footer_pictures') }}</span><span>{{ t('foot_copy') }}</span></small>
+  </div>
  </div>
 </footer>
 </body>
