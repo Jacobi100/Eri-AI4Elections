@@ -27,7 +27,7 @@ Tick items here as they land, in the same pull request as the work.
 - [x] Model card: `docs/MODEL_CARD.md`, every `[fill in]` resolved or stated as not done
 - [x] Safety and limitations: `docs/SAFETY_AND_LIMITATIONS.md`, signed statement (Mustopha Hammed, 17 Dec 2026)
 - [ ] Datasheet: `docs/DATASHEET.md`, including checksum of the manifest
-- [ ] Demo video, 3 minutes or less
+- [x] Demo video, 3 minutes or less: <https://youtu.be/d8t-y4T5NC4> (2 min 41 s, public)
 
 ## Before the repo goes public
 
@@ -69,7 +69,7 @@ Tick items here as they land, in the same pull request as the work.
 - [x] Live site deployed: <https://eri-topx.onrender.com> (tested as a guest on 7 Dec in a test browser, phone and desktop sizes)
 - [ ] Live site tested on a real phone
 - [x] README in the organisers' template, with the live address; details moved to `docs/GUIDE.md`
-- [ ] Demo video link added to the README
+- [x] Demo video link added to the README (18 Dec 2026)
 - [ ] WCAG 2.2 AA check of the review screen (contrast, keyboard, screen reader), or leave it stated as not done
 - [x] Pidgin screen strings (`eri/web/i18n/pcm.json`) and landing page (`eri/web/i18n/landing/pcm.json`) reviewed by
       Ogundokun EL Mustapha Abimbola (Team Ẹ̀rí) on 7 Dec 2026
