@@ -285,5 +285,5 @@ The agent assists; the user does these:
 | B4a Sample archive | Done | PR #9 | `python -m eri.demo serve`; 24 openly licensed photos, 4 stamped photos to try |
 | B4b Guest access | Done | PR #10 | Sample archive only; own reports; practice decisions; deleted after 24 h |
 | B4c Live site | Done | PR #11 | <https://eri-topx.onrender.com>; limits, image size check, Render |
-| B5 Freeze and docs | In progress | | 16 Dec: README rewritten; every placeholder in the submission documents filled or stated as not done. Left: clean-clone test, safety statement signature, public contact |
+| B5 Freeze and docs | In progress | | 16 Dec: README rewritten; every placeholder in the submission documents filled or stated as not done. 17 Dec: clean-clone test, safety statement signed. 18 Dec: README shortened, reference sections moved to `docs/GUIDE.md`, demo video linked. Left: public contact |
 | B6 Submission | Not started | | |

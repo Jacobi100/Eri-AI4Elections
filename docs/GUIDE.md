@@ -1,7 +1,48 @@
 # Guide: running Ẹ̀rí
 
 Details behind the short version in the [README](../README.md): collecting an archive, the API, the Telegram bot, the
-review screen and the public site. Run every command from the repository's main folder.
+review screen, settings and deployment. Run every command from the repository's main folder.
+
+## Running the full system
+
+### With your own archive
+
+```bash
+cp .env.example .env                    # set reviewer keys and a session secret; never commit .env
+uvicorn eri.api.main:app --reload       # landing page at /, review screen at /app, API docs at /docs
+python -m eri.bot                       # Telegram bot; needs the API running and a bot token
+python -m eri.retention                 # deletes uploads older than 24 hours; schedule it hourly
+```
+
+### Build and search an archive
+
+```bash
+python -m eri.collect --since 2023-01-01 --max-articles 300 --out data --dry-run   # list only; then without --dry-run
+python -m eri.cli build --manifest data/manifest.csv --images data/images --archive data/archive
+python -m eri.cli query path/to/photo.jpg --archive data/archive
+python -m eri.claims query "Dem don move voting go next week"
+```
+
+### Test and evaluate
+
+```bash
+pytest -q                               # offline; synthetic and openly licensed images only
+ruff check .
+python -m eval.run_claims_eval          # caption matching, per language
+python -m eval.run_eval --archive data/archive --images data/images \
+    --negatives data/negatives_src/images --sample 30      # needs a collected archive
+```
+
+### Settings
+
+| Setting in `.env` | Purpose |
+|---|---|
+| `ERI_REVIEWER_KEYS` | `name:key` pairs for reviewers. Use long random keys |
+| `ERI_SESSION_SECRET` | Signs the sign-in cookie |
+| `ERI_ARCHIVE`, `ERI_UPLOADS`, `ERI_MODELS` | Where the archive, uploads and language model are kept |
+| `TELEGRAM_BOT_TOKEN`, `ERI_BOT_USERS` | The Telegram bot and who may use it |
+| `ERI_PUBLIC_URL` | Lets bot replies link to the report on the web |
+| `ERI_GUESTS` | `1` allows guests, on the sample archive only |
 
 ## Building the archive
 
@@ -55,7 +96,23 @@ plus `image_url` and `election` (e.g. `osun-2026`, or empty when unknown).
 
 ## API and evaluation
 
-The commands are in the [README](../README.md#commands).
+The commands are in [Running the full system](#running-the-full-system).
+
+### Endpoints
+
+Full interactive documentation is served at `/docs` when the app is running. Reviewer calls send an `X-API-Key`
+header.
+
+| Method and path | Purpose |
+|---|---|
+| `POST /submit` | Upload a photo; returns a report with the top 5 candidates |
+| `GET /reports/{id}` | Fetch a stored report |
+| `POST /reports/{id}/decision` | The submitting reviewer confirms or rejects a candidate (audit-logged; anyone else gets 403) |
+| `POST /claims/match` | Match a caption or claim against the known claims |
+| `GET /items/{id}/thumbnail` | Small preview of an archive item for the side-by-side view |
+| `GET`, `PUT /me/settings` | The reviewer's interface language |
+| `GET /healthz` | Health check for the hosting platform |
+| `/app/...` | The web review screen |
 
 **Caption and claim matching.** `POST /claims/match` with `{"text": "..."}` (and the reviewer's
 `X-API-Key`) returns a report: the label (`strong`, `possible` or `not_found`), the top 5 known claim
@@ -173,11 +230,56 @@ always light.
 
 Set `ERI_PUBLIC_URL` (for example `http://127.0.0.1:8000`) so Telegram replies link to the report here.
 
-## Public site limits
+## Deployment
 
-How to deploy is in the [README](../README.md#put-it-online).
+Both public sites run the same configuration: the sample archive, guest access only, no reviewer keys and no
+Telegram bot. The fact-check archive is never deployed.
+
+**Azure App Service** (the organisers' Rise Networks environment, South Africa North, Linux, Python 3.11, Basic B1)
+
+| Setting | Value |
+|---|---|
+| App settings | `ERI_ARCHIVE=data/demo/archive`, `ERI_UPLOADS=data/demo/uploads`, `ERI_GUESTS=1`, `ERI_SESSION_SECRET=<random>`, `OPENCV_IO_MAX_IMAGE_PIXELS=64000000`, `ERI_CV_THREADS=1`, `SCM_DO_BUILD_DURING_DEPLOYMENT=true` |
+| Startup command | `python -m eri.demo build && uvicorn eri.api.main:app --host 0.0.0.0 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips='*' --no-access-log` |
+| Health check | `/healthz` |
+| Source | External Git, `main` of this repository. Deploys are manual (**Sync** in Deployment Center), so the judged site changes only when the team chooses |
+
+**Render** (backup): `render.yaml` defines the service. In Render choose **New > Blueprint**, select this repository
+and deploy; later merges go live once CI passes. The free plan sleeps after 15 minutes without visitors. Limits and
+other details are in [Public site limits](#public-site-limits).
+
+## Public site limits
 
 - **Everything guests send is lost** when the site restarts or sleeps. That is fine here: it is deleted anyway.
 - **Limits** (`eri/api/main.py`): 12 checks a minute per guest, 120 a minute and 200 an hour per address, 600 an hour in total; 60 new
   guests per address in 10 minutes; 10 wrong keys per address in 10 minutes; 8 photos in line, searched one at a time.
   Photos: 15 MB, and 64 megapixels for JPEG or 25 for PNG and WebP. The counts are in memory, so run one worker.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Matching | Python, OpenCV (ORB, RANSAC, FLANN LSH, pHash and dHash fingerprints), NumPy, scikit-learn, ONNX Runtime |
+| Service | FastAPI, SQLite (reports, decisions, audit log), Jinja2 templates |
+| Front end | Plain HTML and CSS; app pages use about 10 KB of JavaScript and work without it; self-hosted Be Vietnam Pro font |
+| Channels | Web app; Telegram bot over the Bot API (`httpx`, long polling) |
+| Quality | pytest (offline, synthetic and openly licensed images only), ruff, GitHub Actions CI |
+| Hosting | Azure App Service (Linux, Python 3.11) and Render |
+
+## Repository layout
+
+```text
+eri/
+  matcher/     photo fingerprints, features, archive and the matching pipeline
+  claims/      caption and claim matching (wording + meaning)
+  api/         FastAPI service: submit, reports, decisions, claims
+  web/         review screen and landing page (templates, i18n, static assets)
+  bot/         Telegram bot (English and Pidgin)
+  collect/     polite collector for public fact-check pages
+  demo/        24-photo sample archive and the guest demo
+  guests.py, limits.py, retention.py   guest isolation, rate limits, 24-hour deletion
+eval/          degradations, image and caption evaluations
+tests/         more than 300 offline tests; media generated by tests/synthetic.py
+docs/          problem statement, model card, datasheet, safety, evaluation, guide
+render.yaml    Render deployment (sample archive, guests only)
+```
