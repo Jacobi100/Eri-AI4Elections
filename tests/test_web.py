@@ -430,3 +430,11 @@ def test_sign_in_from_before_the_cookie_covered_the_whole_site(web):
     assert "Wetin you wan check?" in c.get("/app/check").text
     c.post("/app/logout", data={"csrf": _csrf(c)})
     assert c.get("/app/check", follow_redirects=False).status_code == 303
+
+
+def test_pages_have_a_tab_icon(web):
+    c = _client(web[0])
+    for path in ("/", "/app/login"):
+        assert 'rel="icon" href="/app/static/favicon.svg"' in c.get(path).text
+    icon = c.get("/app/static/favicon.svg")
+    assert icon.status_code == 200 and icon.headers["content-type"].startswith("image/svg+xml")

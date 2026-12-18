@@ -143,8 +143,8 @@ flowchart LR
    pick the likely candidates.
 2. **Compare geometry.** RANSAC checks whether one picture could be a crop, resize or rotation of the other.
    Implausible fits are rejected, and the photo is also tried mirrored.
-3. **Guard against look-alikes.** Logos and banners shared by many archive images are ignored, and the matched points
-   must cover enough of the picture.
+3. **Guard against look-alikes.** Logos and banners shared by many archive images are filtered out, and the matched
+   points must cover enough of the picture. A shared logo can still slip through, as likely happened once in our tests.
 
 | Label | Rule |
 |---|---|
