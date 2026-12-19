@@ -27,7 +27,7 @@ Tick items here as they land, in the same pull request as the work.
 - [x] Model card: `docs/MODEL_CARD.md`, every `[fill in]` resolved or stated as not done
 - [x] Safety and limitations: `docs/SAFETY_AND_LIMITATIONS.md`, signed statement (Mustopha Hammed, 17 Dec 2026)
 - [ ] Datasheet: `docs/DATASHEET.md`, including checksum of the manifest
-- [x] Demo video, 3 minutes or less: <https://youtu.be/d8t-y4T5NC4> (2 min 41 s, public)
+- [x] Demo video, 3 minutes or less: <https://youtu.be/s5LlIsXhDMk> (2 min 2 s, public)
 
 ## Before the repo goes public
 

@@ -9,7 +9,7 @@ Evidence for Nigerian fact-checkers, in seconds. A person decides.
 **Track:** 1, AI and Trustworthy Electoral Information (1B, with 1D) | **Team:** Ẹ̀rí | **Status:** Prototype
 
 [![Live demo](https://img.shields.io/badge/Live_demo-open-3730a3?style=for-the-badge)](https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net)
-[![Demo video](https://img.shields.io/badge/Demo_video-watch-3730a3?style=for-the-badge&logo=youtube)](https://youtu.be/d8t-y4T5NC4)
+[![Demo video](https://img.shields.io/badge/Demo_video-watch-3730a3?style=for-the-badge&logo=youtube)](https://youtu.be/s5LlIsXhDMk)
 [![CI](https://img.shields.io/github/actions/workflow/status/Jacobi100/Eri-AI4Elections/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Jacobi100/Eri-AI4Elections/actions/workflows/ci.yml)
 [![Code licence: MIT](https://img.shields.io/badge/Code-MIT-3730a3?style=for-the-badge)](LICENSE)
 
@@ -57,7 +57,8 @@ Every report carries this note: **This tool reports evidence. A person decides.*
 
 | | |
 |---|---|
-| **Video** (2 min 41 s) | <https://youtu.be/d8t-y4T5NC4> |
+| **Video** (2 min 2 s) | <https://youtu.be/s5LlIsXhDMk> |
+| **Earlier video** (2 min 41 s) | <https://youtu.be/d8t-y4T5NC4> |
 | **Live site** (Azure) | <https://eri-ai4election-fghtftbaeugxeah0.southafricanorth-01.azurewebsites.net> |
 | **Backup** (Render) | <https://eri-topx.onrender.com>. It sleeps when idle; the first visit can take about a minute |
 
