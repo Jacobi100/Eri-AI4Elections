@@ -239,10 +239,17 @@ Telegram bot. The fact-check archive is never deployed.
 
 | Setting | Value |
 |---|---|
-| App settings | `ERI_ARCHIVE=data/demo/archive`, `ERI_UPLOADS=data/demo/uploads`, `ERI_GUESTS=1`, `ERI_SESSION_SECRET=<random>`, `OPENCV_IO_MAX_IMAGE_PIXELS=64000000`, `ERI_CV_THREADS=1`, `SCM_DO_BUILD_DURING_DEPLOYMENT=true` |
-| Startup command | `python -m eri.demo build && uvicorn eri.api.main:app --host 0.0.0.0 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips='*' --no-access-log` |
+| App settings | `ERI_ARCHIVE=data/demo/archive`, `ERI_UPLOADS=data/demo/uploads`, `ERI_GUESTS=1`, `ERI_SESSION_SECRET=<random>`, `OPENCV_IO_MAX_IMAGE_PIXELS=64000000`, `ERI_CV_THREADS=1`, `ERI_EMBED_VARIANT=int8`, `SCM_DO_BUILD_DURING_DEPLOYMENT=true` |
+| Startup command | `(python -m eri.claims download \|\| true) && python -m eri.demo build && uvicorn eri.api.main:app --host 0.0.0.0 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips='*' --no-access-log` |
 | Health check | `/healthz` |
 | Source | External Git, `main` of this repository. Deploys are manual (**Sync** in Deployment Center), so the judged site changes only when the team chooses |
+
+**Meaning matching on Azure.** `ERI_EMBED_VARIANT=int8` and the download in the startup command give the site the
+language model's 8-bit export (about 120 MB, `onnx/model_quint8_avx2.onnx`, same pinned revision), so captions are
+matched by meaning as well as wording. The first start after a deploy downloads it from Hugging Face; later starts
+find it on disk. If the download fails, the site still starts and matches by wording only, and each report says
+which method it used. After changing these settings, check a Pidgin rewording on the live site and the memory in
+the Azure portal (Metrics, Memory working set).
 
 **Render** (backup): `render.yaml` defines the service. In Render choose **New > Blueprint**, select this repository
 and deploy; later merges go live once CI passes. The free plan sleeps after 15 minutes without visitors. Limits and

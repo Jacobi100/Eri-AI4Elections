@@ -1,6 +1,6 @@
 """Command line for claim matching.
 
-    python -m eri.claims download            # once: fetch the embedding model (about 470 MB) into ERI_MODELS
+    python -m eri.claims download            # once: fetch the embedding model into ERI_MODELS (ERI_EMBED_VARIANT)
     python -m eri.claims query "some text"   # print the report as JSON
 """
 from __future__ import annotations

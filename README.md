@@ -100,7 +100,8 @@ python -m eri.demo serve
 
 **Tested on:** Ubuntu 26.04 (WSL2) with Python 3.14.4. CI runs lint and all tests on Ubuntu with Python 3.11.
 
-Optional: `python -m eri.claims download` fetches the language model once (about 470 MB), so captions are also matched
+Optional: `python -m eri.claims download` fetches the language model once (about 470 MB, or 120 MB with
+`ERI_EMBED_VARIANT=int8`), so captions are also matched
 by meaning. To use your own archive, the Telegram bot or the evaluations, or to deploy, see the
 [guide](docs/GUIDE.md#running-the-full-system).
 
