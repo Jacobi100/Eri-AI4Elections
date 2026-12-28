@@ -54,10 +54,19 @@ def download(path: Path | None = None, v: str | None = None) -> Path:
     return path
 
 
+def load_tokenizer(file: Path):
+    """The model's tokenizer, cut to MAX_TOKENS and padded per batch."""
+    from tokenizers import Tokenizer
+
+    tok = Tokenizer.from_file(str(file))
+    tok.enable_truncation(MAX_TOKENS)
+    tok.enable_padding()
+    return tok
+
+
 class OnnxEmbedder:
     def __init__(self, path: Path | None = None, v: str | None = None):
         import onnxruntime as ort
-        from tokenizers import Tokenizer
 
         path = path or model_dir()
         v = v or variant()
@@ -65,9 +74,7 @@ class OnnxEmbedder:
         self.name = "paraphrase-multilingual-MiniLM-L12-v2 (ONNX)" + ("" if v == "full" else f" [{v}]")
         if not is_downloaded(path, v):
             raise FileNotFoundError(f"embedding model ({v}) not found in {path} (run: python -m eri.claims download)")
-        self.tok = Tokenizer.from_file(str(path / "tokenizer.json"))
-        self.tok.enable_truncation(MAX_TOKENS)
-        self.tok.enable_padding()
+        self.tok = load_tokenizer(path / TOKENIZER)
         opts = ort.SessionOptions()
         opts.log_severity_level = 3
         self.session = ort.InferenceSession(str(path / VARIANTS[v]), opts,

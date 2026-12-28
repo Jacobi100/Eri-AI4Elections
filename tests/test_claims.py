@@ -340,6 +340,21 @@ def test_embedding_variant_picks_its_file(monkeypatch, tmp_path):
         embed.variant()
 
 
+def test_tokenizer_loads_with_the_installed_tokenizers(tmp_path):
+    """Runs without the real model, so a tokenizers release that changes the API fails here first."""
+    from tokenizers import Tokenizer
+    from tokenizers.models import WordLevel
+    from tokenizers.pre_tokenizers import Whitespace
+
+    from eri.claims.embed import MAX_TOKENS, load_tokenizer
+    t = Tokenizer(WordLevel({"[UNK]": 0, "vote": 1}, unk_token="[UNK]"))
+    t.pre_tokenizer = Whitespace()
+    t.save(str(tmp_path / "tokenizer.json"))
+    tok = load_tokenizer(tmp_path / "tokenizer.json")
+    a, b = tok.encode_batch(["vote " * (MAX_TOKENS + 10), "vote"])
+    assert len(a.ids) == MAX_TOKENS and len(b.ids) == MAX_TOKENS and b.attention_mask.count(1) == 1
+
+
 @pytest.mark.parametrize("v", ["full", "int8"])
 def test_real_model_ranks_a_pidgin_paraphrase_first(v):
     from eri.claims.embed import VARIANTS, OnnxEmbedder
