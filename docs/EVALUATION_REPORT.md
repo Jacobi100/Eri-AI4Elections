@@ -103,6 +103,13 @@ typos and paraphrases, where the wording signal alone abstains (baseline abstent
 | Nigerian Pidgin | 5 | 80% (38–96%) | 20% (4–62%) | 0% (0–43%) | 0% (0–43%) |
 | **All** | 15 | 93% (70–99%) | 7% (1–30%) | 0% (0–20%) | 7% (1–30%) |
 
+**8-bit model (live site).** The same run with `ERI_EMBED_VARIANT=int8` (the model's 8-bit export,
+`onnx/model_quint8_avx2.onnx`, same revision and thresholds; 28 Dec 2026, seed 0, Apple M1): every known-claim
+row above is identical (precision, recall@1, abstention, no wrong `strong`). Unseen claims: English abstention
+90% (60–98%), false match 10% (2–40%), one more `possible` than the full model; Pidgin unchanged (abstention 80%,
+false match 20%); all 15: abstention 87% (62–96%), false match 13% (4–38%); false strong 0% for both models.
+Command: `ERI_EMBED_VARIANT=int8 python -m eval.run_claims_eval --out eval/results/claims_int8.json`.
+
 Limits of this test: the queries are synthetic and were drafted with AI assistance; many keep the template's
 words, which favours the wording signal. The Pidgin and mixed rows were reviewed by Ogundokun EL Mustapha Abimbola (Team Ẹ̀rí) on 4 Dec 2026 (one reviewer;
 4 of 58 texts corrected). Slices of 8–16 queries give wide intervals. Real captions and forwarded messages were not tested.
