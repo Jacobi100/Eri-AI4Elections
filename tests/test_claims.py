@@ -323,13 +323,32 @@ def test_retention_deletes_old_claim_texts(tmp_path):
 REAL_MODEL = Path(os.environ.get("ERI_REAL_MODELS", "data/models"))
 
 
-@pytest.mark.skipif(not (REAL_MODEL / "paraphrase-multilingual-MiniLM-L12-v2/onnx/model.onnx").is_file(),
-                    reason="embedding model not downloaded (python -m eri.claims download)")
-def test_real_model_ranks_a_pidgin_paraphrase_first():
-    from eri.claims.embed import OnnxEmbedder
-    emb = OnnxEmbedder(REAL_MODEL / "paraphrase-multilingual-MiniLM-L12-v2")
-    v = emb.encode(["Voting has been moved to next week.", "Dem don shift voting go next week."])
-    assert v.shape == (2, 384) and np.allclose(np.linalg.norm(v, axis=1), 1, atol=1e-5)
+def test_embedding_variant_picks_its_file(monkeypatch, tmp_path):
+    from eri.claims import embed
+    monkeypatch.delenv("ERI_EMBED_VARIANT", raising=False)
+    assert embed.variant() == "full" and embed.model_files()[0] == "onnx/model.onnx"
+    monkeypatch.setenv("ERI_EMBED_VARIANT", "INT8")
+    assert embed.model_files() == ("onnx/model_quint8_avx2.onnx", "tokenizer.json")
+    (tmp_path / "onnx").mkdir()
+    (tmp_path / "tokenizer.json").write_text("{}")
+    (tmp_path / "onnx/model.onnx").write_bytes(b"")
+    assert embed.is_downloaded(tmp_path, "full") and not embed.is_downloaded(tmp_path)   # int8 file missing
+    with pytest.raises(FileNotFoundError, match="int8"):
+        embed.OnnxEmbedder(tmp_path)
+    monkeypatch.setenv("ERI_EMBED_VARIANT", "fp16")
+    with pytest.raises(ValueError):
+        embed.variant()
+
+
+@pytest.mark.parametrize("v", ["full", "int8"])
+def test_real_model_ranks_a_pidgin_paraphrase_first(v):
+    from eri.claims.embed import VARIANTS, OnnxEmbedder
+    path = REAL_MODEL / "paraphrase-multilingual-MiniLM-L12-v2"
+    if not (path / VARIANTS[v]).is_file():
+        pytest.skip(f"embedding model ({v}) not downloaded (ERI_EMBED_VARIANT={v} python -m eri.claims download)")
+    emb = OnnxEmbedder(path, v)
+    v_ = emb.encode(["Voting has been moved to next week.", "Dem don shift voting go next week."])
+    assert v_.shape == (2, 384) and np.allclose(np.linalg.norm(v_, axis=1), 1, atol=1e-5)
     m = ClaimMatcher(embedder=emb)
     rep = m.match("Dem don move voting for Kano LGA-1 go next week, share am make people know.")
     assert rep["candidates"][0]["family_id"] == "F06"

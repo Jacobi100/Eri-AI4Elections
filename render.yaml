@@ -35,3 +35,6 @@ services:
         value: "1"
       - key: MALLOC_ARENA_MAX               # less memory held back per thread
         value: "2"
+      # Meaning matching is off here: the free plan has 512 MB and deploys on every merge. To try it, add
+      # `&& ERI_EMBED_VARIANT=int8 python -m eri.claims download` to buildCommand and ERI_EMBED_VARIANT=int8 below,
+      # then watch memory in the dashboard (README, Deployment).

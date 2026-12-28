@@ -228,6 +228,8 @@ def main(argv=None) -> None:
     modes = ["main", "baseline"] if matcher.mode == "main" else ["baseline"]
     if matcher.mode != "main":
         print("Embedding model not found (python -m eri.claims download): baseline only.")
+    else:
+        print(f"Embedding model: {matcher.embedder.name}")
 
     if a.tune:
         old = load_thresholds(Path(a.thresholds))
@@ -243,7 +245,8 @@ def main(argv=None) -> None:
         print(f"written to {a.thresholds}")
         matcher.thresholds = new
 
-    res = {"seed": a.seed, "test_families": sp["test_families"], "draft_rows": n_draft,
+    res = {"seed": a.seed, "embedder": matcher.embedder.name if matcher.mode == "main" else None,
+           "test_families": sp["test_families"], "draft_rows": n_draft,
            "test_queries": len(sp["test"][0]), "test_unseen": len(sp["test"][1]),
            "thresholds_tuned": bool(matcher.thresholds.get("tuned")),
            "results": {m: evaluate(matcher, *sp["test"], m) for m in modes}}
