@@ -1,0 +1,11 @@
+pair_id,query,original,kind,outlet,fact_check_url,original_source,lens_found,notes
+P01,,,recycled,Dubawa,https://dubawa.org/old-photo-used-to-claim-electoral-violence-in-bayelsa/,2019 photo found with TinEye,,Bayelsa polling unit violence claim
+P02,,,recycled,Dubawa,https://dubawa.org/2019-videos-recirculated-to-depict-massive-turnout-for-tinubu-in-katsina/,"Buhari campaign in Katsina, February 2019",,Tinubu rally turnout claim; one pair per photo
+P03,,,recycled,Dubawa,https://dubawa.org/anambradecides2025-misleading-money-stuffed-bag-unrelated-to-anambra-election/,"Premium Times and Sahara TV, 9 March 2019",,Anambra 2025 money bag
+P04,,,recycled,Dubawa,https://dubawa.org/image-of-abdullahi-ganduje-arriving-osun-state-election-misleading/,"Arewa Radio Facebook post, 30 March 2023",,Osun 2026
+P05,,,recycled,Dubawa,https://dubawa.org/old-pictures-recirculated-to-claim-electoral-violence-in-imo/,"Tribune Online, Ebonyi incident of 2 October 2023",,Imo; two photos
+P06,,,recycled,CDD,https://cddfactcheck.org/fact-check-old-photo-falsely-linked-to-violence-in-the-anambra-election,"Facebook page post, 18 June 2018",,Anambra 2025
+P07,,,recycled,TheCable,https://factcheck.thecable.ng/fact-check-images-alleging-disruption-of-edo-election-are-from-2019-2023-polls,2019 general election (images 1 and 3); 2023 Oba Elegushi polling unit (image 2),,Edo 2024; three pairs from one article
+P08,,,recycled,ICIR,https://www.icirnigeria.org/?p=78039,"Newsweek, South Africa, April 2015",,Kogi and Bayelsa 2019
+P09,,,edited,Africa Check,https://africacheck.org/fact-checks/meta-programme-fact-checks/image-nigerian-politician-kwankwaso-wearing-president,"NNPP Facebook page, November 2022",,cap replaced with a Tinubu hat
+P10,,,edited,Dubawa,https://dubawa.org/manipulated-image-used-to-depict-peter-obi-bowing-before-president-bola-ahmed-tinubu/,"Tinubu and Dangote handshake, 26 April 2023",,Obi added to the photo

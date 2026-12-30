@@ -114,6 +114,17 @@ Limits of this test: the queries are synthetic and were drafted with AI assistan
 words, which favours the wording signal. The Pidgin and mixed rows were reviewed by Ogundokun EL Mustapha Abimbola (Team Ẹ̀rí) on 4 Dec 2026 (one reviewer;
 4 of 58 texts corrected). Slices of 8–16 queries give wide intervals. Real captions and forwarded messages were not tested.
 
+### Real viral copies
+
+Method (`eval/run_realpairs.py`): copies that really circulated, as shown in published Nigerian fact-checks, are
+searched against the originals the fact-checkers traced them to. The archive holds those originals plus unrelated
+fact-check images as distractors, so the original has to beat them. Recall@1 counts the original ranked first with a
+`strong` or `possible` label, as above. For each copy, whether Google Lens found the original from the same copy is
+checked by hand and recorded next to it. Candidate cases (Dubawa, CDD, TheCable, ICIR, Africa Check; recycled and
+edited photos) are listed in `eval/realpairs_candidates.csv`. The images stay on the team's machine (AGENTS.md rule 10).
+
+Results: `[fill in]` (pairs, recall@1 with 95% interval, per kind, and against Google Lens).
+
 ## 5. Human-in-the-loop impact
 
 Not measured. There was no timed comparison of tracing with and without Ẹ̀rí, so no time saving is claimed. Agreement
@@ -168,6 +179,10 @@ python -m eri.claims download              # once, about 470 MB
 python -m eval.run_claims_eval --tune      # weight and thresholds from the tuning families
 python -m eval.run_claims_eval             # test families only; writes data/claims_eval_results.json
 ```
+
+Real viral copies: put the images in `data/realpairs/queries/` and `data/realpairs/originals/` (and distractors in
+`data/realpairs/distractors/`), copy `eval/realpairs_candidates.csv` to `data/realpairs/pairs.csv` with the file names
+filled in, then run `python -m eval.run_realpairs --root data/realpairs`.
 
 Environment: Linux 6.18 under WSL2 (Windows), Python 3.14.4, Intel Core i5-7300U @ 2.60 GHz. Runtime: 0.73 s mean per query, 7.71 s max (421 queries);
 total wall time was not recorded.
