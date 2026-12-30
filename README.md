@@ -74,8 +74,9 @@ Every report carries this note: **This tool reports evidence. A person decides.*
 5. Open **A caption or claim** and enter `Dem don move voting go next week for Kano LGA-2`
 6. Switch to Pidgin with the globe at the top right.
 
-The live sites search a sample archive of 24 openly licensed photos, not the team's fact-check archive, and compare
-captions by wording only. The [results](#results) were measured on the full setup.
+The live sites search a sample archive of 24 openly licensed photos, not the team's fact-check archive. The Azure site
+compares captions by meaning and wording, with the language model's 8-bit version; the Render backup compares them
+by wording only. The [results](#results) were measured on the full setup.
 
 </td>
 <td align="center" valign="top">
