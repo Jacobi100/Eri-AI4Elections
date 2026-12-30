@@ -169,8 +169,8 @@ The [model card](docs/MODEL_CARD.md) has the full method.
 |---|---|---|---|
 | Photos: right original ranked first | **95%** (92–97%) | 240 altered copies of 30 archive images | Fingerprints alone: 33% (27–39%) |
 | Photos: WhatsApp-style copies | 90% (74–97%) | 30 of those copies | Cropped, captioned, shrunk and compressed |
-| Photos: wrong Strong match | 0.6% (0.1–3.2%) | 174 images not in the archive | 1 of 174 |
-| Photos: any wrong match | 2.3% (0.9–5.8%) | Same 174 images | 4 of 174 |
+| Photos: wrong Strong match | 1.1% (0.3–4.1%) | 175 images not in the archive | 2 of 175 |
+| Photos: any wrong match | 2.9% (1.2–6.5%) | Same 175 images | 5 of 175 |
 | Photos: search time | 0.73 s on average | 421 searches of 736 images, on a laptop | Slowest 7.71 s, the first search |
 | Captions: right claim found, all | **94%** (87–98%) | 72 synthetic rewordings of 8 held-out families | Wording alone: 83% (73–90%) |
 | Captions: English | 96% (86–99%) | 48 of those | |

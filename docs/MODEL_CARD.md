@@ -89,7 +89,7 @@ here has its original in the archive; images that are not in it are measured bel
 
 | Negatives | n | Result |
 |---|---|---|
-| Fact-check images 2019–2022, not in the archive | 181 | After human review, 7 strong matches were the same photo reused (correct, removed). On the remaining 174: false strong 0.6% (1, 95% CI 0.1–3.2%); false match 2.3% (4, 0.9–5.8%) |
+| Fact-check images 2019–2022, not in the archive | 181 | After human review, 6 strong matches were the same photo reused (correct, removed). On the remaining 175: false strong 1.1% (2, 95% CI 0.3–4.1%); false match 2.9% (5, 1.2–6.5%) |
 
 **Language slices (claim matching).** Image matching has no language. Claim matching is tested on the 8 test
 families only (the other 8 chose the weight and thresholds), with 15 unseen claims that should get `not_found`.
@@ -128,8 +128,9 @@ are removed from the negatives automatically.
 | Flat graphics | Diagrams, plain backgrounds | Few local features, weaker matching | Fact-checkers |
 | Not tested | Heavy edits, collages, large overlays, AI-regenerated images | Unknown; likely missed | The public |
 
-Human review of the negatives (team, 2 Dec 2026): 7 of the 8 `strong` were the same photo reused years later
-(correct matches, removed); 1 `strong` was wrong, from a shared element such as a logo or header; the 3
+Human review of the negatives (team, 2 Dec 2026, corrected 30 Dec 2026): 6 of the 8 `strong` were the same photo
+reused years later (correct matches, removed); 2 `strong` were wrong, from shared elements such as a logo or header
+(one, an INEC logo over a blurred crowd, was first counted as a reuse); the 3
 `possible` were wrong, on hash distance alone with 0 matched points. Details in `docs/EVALUATION_REPORT.md`
 section 8. The failures are described in text, without screenshots: they are real published images, and test
 copies are never published.

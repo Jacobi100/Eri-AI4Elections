@@ -28,17 +28,19 @@ queries and negatives and reports it under `baseline`.
 | System | Recall@1 | Recall@5 | False match rate on negatives |
 |---|---|---|---|
 | pHash/dHash only | 33% (27–39%) | 33% | 1.1% (0–4%), on all 181 before review |
-| Full pipeline | 95% (92–97%) | 96% | 2.3% (0.9–5.8%), of which strong 0.6% (0.1–3.2%), on 174 after review |
+| Full pipeline | 95% (92–97%) | 96% | 2.9% (1.2–6.5%), of which strong 1.1% (0.3–4.1%), on 175 after review |
 
 Negatives: 181 fact-check images from 2019–2022 (7 near-copies of archive items left out automatically).
-Before review the pipeline reported 8 `strong` and 3 `possible`. Human review (team, 2 Dec 2026): 7 of
-the 8 `strong` were the same photo reused in a later fact-check, years apart and often by another
+Before review the pipeline reported 8 `strong` and 3 `possible`. Human review (team, 2 Dec 2026, corrected on
+30 Dec 2026): 6 of the 8 `strong` were the same photo reused in a later fact-check, years apart and often by another
 outlet (e.g. a 2020 photo of an Ondo candidate reused in 2024; PVC photos from 2021–2022 reused in 2026),
-so they are correct matches and were removed from the negatives. 1 `strong` was wrong: 168 matched points
-concentrated in 8% of the image, consistent with a shared element such as a logo or header. All 3
-`possible` were wrong: 0 matched points, flagged on hash distance 6–8 alone. On the remaining 174
-negatives: false strong rate 0.6% (1 of 174, 95% CI 0.1–3.2%); false match rate 2.3% (4 of 174,
-0.9–5.8%). The baseline's 1.1% (0–4%) was measured on all 181 before review.
+so they are correct matches and were removed from the negatives. 2 `strong` were wrong. One had 168 matched points
+concentrated in 8% of the image, consistent with a shared element such as a logo or header. The other, first
+counted as a reuse, is a blurred crowd photo with the INEC logo on top, matched to an image of the logo alone; a
+second look on 30 Dec 2026 moved it to wrong. All 3
+`possible` were wrong: 0 matched points, flagged on hash distance 6–8 alone. On the remaining 175
+negatives: false strong rate 1.1% (2 of 175, 95% CI 0.3–4.1%); false match rate 2.9% (5 of 175,
+1.2–6.5%). The first review reported 0.6% (1 of 174) and 2.3% (4 of 174). The baseline's 1.1% (0–4%) was measured on all 181 before review.
 
 ## 4. Results
 
@@ -167,6 +169,8 @@ done.
 - Shared element, not the same photo: 168 matched points packed into 8% of the archive image (the
   spread minimum) produced a wrong `strong`. Likely an INEC logo or website header appearing in too few
   archive images to be removed as boilerplate.
+- INEC logo over a different photo: a blurred crowd photo carrying the INEC logo got `strong` against an image of
+  the logo alone. First counted as a reuse; corrected on 30 Dec 2026.
 - Hash-only `possible`: three unrelated images flagged on hash distance 6–8 with 0 matched points, one
   only after mirroring. Likely flat graphics or plain backgrounds.
 - Photos split into panels inside a screenshot (real pairs P02 and P15): no single fit covers the panels, so the
@@ -214,7 +218,7 @@ total wall time was not recorded.
 
 On this test, Ẹ̀rí ranked the right original first for 95% (92–97%) of altered copies, against 33% (27–39%) for image
 fingerprints alone. It is weakest on 70% centre crops (87%, 70–95%). For captions and claims it found the right known
-claim for 94% (87–98%) of rewordings, and for 88% (64–96%) of those in Nigerian Pidgin. One of 174 unrelated images got a
+claim for 94% (87–98%) of rewordings, and for 88% (64–96%) of those in Nigerian Pidgin. Two of 175 unrelated images got a
 wrong `strong`, so a person must check every match.
 
 The tests are small and the copies and rewordings are synthetic, so real results could differ. Next steps: a test on

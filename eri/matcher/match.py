@@ -44,7 +44,7 @@ PARTS = ((0, 0, 1, .6), (0, .4, 1, 1), (0, 0, .6, 1), (.4, 0, 1, 1),
          (0, 0, .6, .6), (.4, 0, 1, .6), (0, .4, .6, 1), (.4, .4, 1, 1))
 PART_MIN_SIDE = 120    # skip parts smaller than this (px): too few features to be evidence
 # Off: on the full eval (30 Dec 2026) parts matched fact-checkers' "False" stamps between unrelated images
-# (2 new false strong in 174 negatives). Kept for the experiment; see docs/EVALUATION_REPORT.md.
+# (2 new false strong among the negatives). Kept for the experiment; see docs/EVALUATION_REPORT.md.
 PART_SEARCH = os.environ.get("ERI_PART_SEARCH", "") == "1"
 
 LABEL_RANK = {"strong": 0, "possible": 1, "not_found": 2}
