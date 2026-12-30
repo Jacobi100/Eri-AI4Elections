@@ -61,7 +61,7 @@
 ## 4. Known limitations
 
 - Images and text (captions and claims) work in this version. Video matching and the EC8A comparator are not built.
-- The public sites compare captions by wording only, because the language model is not installed there.
+- The Azure site compares captions with the language model's 8-bit version, which matched the organisers' test claims as the full model did but labelled one more unseen English claim `possible` ([evaluation report](EVALUATION_REPORT.md)). The Render backup compares them by wording only, because its free plan has too little memory.
 - Claim matching knows only the organisers' 207 synthetic claims (16 families). It says which known claim a
   text resembles; it says nothing about whether either is accurate. A claim outside the set is "not found",
   which does not make it new.
