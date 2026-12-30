@@ -40,6 +40,14 @@ class Site:
         if p == "/up/original.png":
             return httpx.Response(200, content=cv2.imencode(".png", scene(2))[1].tobytes(),
                                   headers={"content-type": "image/png"})
+        if p == "/fc/script-theme/":
+            bare = "<html><body><div class='entry-content'><p>No images here</p></div></body></html>"
+            return httpx.Response(200, text=bare, headers={"content-type": "text/html"})
+        if p == "/wp-json/wp/v2/posts" and request.url.params.get("slug") == "script-theme":
+            rendered = ('<figure><img src="https://fc.example/up/viral.jpg">'
+                        "<figcaption>The viral post</figcaption></figure>")
+            return httpx.Response(200, json=[{"content": {"rendered": rendered},
+                                              "jetpack_featured_media_url": "https://fc.example/up/original.png"}])
         if p == "/up/featured.jpg":
             return httpx.Response(200, text="<html>gone</html>", headers={"content-type": "text/html"})
         return httpx.Response(404)
@@ -81,3 +89,14 @@ def test_only_limits_the_pairs(tmp_path):
     run(cands, tmp_path / "out", only=["P02"],
         client=PoliteClient(transport=httpx.MockTransport(site), sleep=lambda s: None))
     assert (tmp_path / "out/raw/P02/index.csv").is_file() and not (tmp_path / "out/raw/P01").exists()
+
+
+def test_pages_without_html_images_fall_back_to_the_wordpress_api(tmp_path):
+    cands = tmp_path / "c.csv"
+    cands.write_text("pair_id,fact_check_url,original_source\nP05,https://fc.example/fc/script-theme/,x\n")
+    site = Site()
+    res = run(cands, tmp_path / "out", client=PoliteClient(transport=httpx.MockTransport(site), sleep=lambda s: None))
+    assert res[0]["saved"] == 2
+    with open(tmp_path / "out/raw/P05/index.csv") as fh:
+        rows = list(csv.DictReader(fh))
+    assert [r["caption"] for r in rows] == ["The viral post", "featured image (og:image)"]

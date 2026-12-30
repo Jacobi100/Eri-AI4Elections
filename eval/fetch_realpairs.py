@@ -27,7 +27,7 @@ import numpy as np
 from bs4 import BeautifulSoup
 
 from eri.collect.http import BlockedHost, Disallowed, FetchError, PoliteClient
-from eri.collect.sources import _best_src, body_images, find_body, usable_image_url
+from eri.collect.sources import _best_src, body_images, featured_from_post, find_body, usable_image_url
 
 CANDIDATES = Path(__file__).parent / "realpairs_candidates.csv"
 EXT = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
@@ -60,6 +60,29 @@ def page_images(page_html: str, page_url: str) -> list[tuple[str, str]]:
     return out
 
 
+def wordpress_images(client: PoliteClient, page_url: str) -> list[tuple[str, str]]:
+    """Fallback for pages whose HTML hides the article images (some themes load them by script): the post's
+    content from the site's public WordPress API, found by the page's slug, as the collector reads it."""
+    parts = urlsplit(page_url)
+    slug = parts.path.rstrip("/").rsplit("/", 1)[-1]
+    if not slug:
+        return []
+    api = (f"{parts.scheme}://{parts.netloc}/wp-json/wp/v2/posts?slug={slug}"
+           "&_fields=content,featured_media,jetpack_featured_media_url,yoast_head_json")
+    try:
+        posts, _ = client.get_json(api)
+    except (BlockedHost, Disallowed, FetchError):
+        return []
+    if not isinstance(posts, list) or not posts:
+        return []
+    post = posts[0]
+    featured = featured_from_post(post)
+    og = f'<meta property="og:image" content="{htmllib.escape(featured)}">' if featured else ""
+    content = (post.get("content") or {}).get("rendered", "")
+    return page_images(f"<html><head>{og}</head><body><div class=\"entry-content\">{content}</div></body></html>",
+                       page_url)
+
+
 def _size(data: bytes) -> tuple[int, int] | None:
     img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
     return (img.shape[1], img.shape[0]) if img is not None else None
@@ -78,7 +101,10 @@ def fetch_pair(client: PoliteClient, row: dict, out_dir: Path) -> dict:
         return {"pair_id": pid, "status": f"page HTTP {r.status_code}", "saved": 0}
     out_dir.mkdir(parents=True, exist_ok=True)
     rows, saved = [], 0
-    for n, (img_url, caption) in enumerate(page_images(r.text, str(r.url)), 1):
+    images = page_images(r.text, str(r.url))
+    if not images:
+        images = wordpress_images(client, str(r.url))
+    for n, (img_url, caption) in enumerate(images, 1):
         try:
             ir = client.get(img_url)
         except (BlockedHost, Disallowed, FetchError) as e:
