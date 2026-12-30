@@ -6,11 +6,14 @@ Stage 1  shortlist: archives above SHORTLIST_FROM items are cut to the SHORTLIST
 Stage 2  ORB + ratio test + RANSAC homography on candidates
          spread check: inliers must cover >= 8% of the archive image
          mirror search: query is also tried flipped
+         part search: if nothing is strong, parts of the query (halves, quarters) are also tried, so a
+         photo inside a screenshot, chat or collage of several panels can still be found. A part uses
+         the same thresholds; its hash distance is the whole query's, so parts add no hash matches.
 Labels   strong / possible / not_found. No combined "fake score".
 Points   every candidate carries its RANSAC inlier pairs [qx, qy, ax, ay] as fractions (0-1) of the
          submitted image and of the archive image, so a review screen can draw the matched points on
          both pictures at any size. For a mirrored match, qx is already mapped back to the image as
-         submitted.
+         submitted. For a part match, `part` is [x0, y0, x1, y1] of the part as fractions of the query.
 """
 from __future__ import annotations
 
@@ -34,6 +37,11 @@ SHORTLIST_FROM = 100   # archives up to this size: ORB against every item
 SHORTLIST = 30         # above it: the items with the most descriptor votes ...
 HASH_KEEP = 5          # ... plus the nearest by hash, plus any item within MAX_HASH_DIST
 VOTE_K, VOTE_MAX_DIST = 3, 64
+# Part search: regions as fractions (x0, y0, x1, y1) of the query; halves and quarters overlap a little
+# so a panel on a border is still whole in one of them.
+PARTS = ((0, 0, 1, .6), (0, .4, 1, 1), (0, 0, .6, 1), (.4, 0, 1, 1),
+         (0, 0, .6, .6), (.4, 0, 1, .6), (0, .4, .6, 1), (.4, .4, 1, 1))
+PART_MIN_SIDE = 120    # skip parts smaller than this (px): too few features to be evidence
 
 LABEL_RANK = {"strong": 0, "possible": 1, "not_found": 2}
 
@@ -48,6 +56,7 @@ class Candidate:
     mirrored: bool
     meta: dict
     points: list[list[float]] = field(default_factory=list)
+    part: list[float] | None = None
 
 
 def _for_report(c: Candidate) -> dict:
@@ -109,6 +118,10 @@ def _geometric(q_pts, q_des, a_pts, a_des, a_w, a_h) -> tuple[int, float, np.nda
     return len(inlier_pts), float(hull_area / (a_w * a_h)), q_in, inlier_pts
 
 
+def _better(cand: Candidate, prev: Candidate | None) -> bool:
+    return prev is None or (LABEL_RANK[cand.label], -cand.inliers) < (LABEL_RANK[prev.label], -prev.inliers)
+
+
 def _point_pairs(q_in, a_in, q_w, q_h, a_w, a_h, mirrored: bool) -> list[list[float]]:
     """[qx, qy, ax, ay] as fractions of each image's width/height; mirrored query x mapped back."""
     pairs = []
@@ -128,16 +141,46 @@ def _shortlist(archive: Archive, scored: list, des: np.ndarray) -> list:
     return [s for s in scored if s[1].id in keep]
 
 
+def _part_search(archive: Archive, q: np.ndarray, items: list, hash_of: dict[int, int],
+                 best: dict[int, Candidate]) -> None:
+    """Try parts of the query (model card A3, part search). Updates `best` in place."""
+    q_h, q_w = q.shape[:2]
+    for fx0, fy0, fx1, fy1 in PARTS:
+        x0, y0, x1, y1 = round(fx0 * q_w), round(fy0 * q_h), round(fx1 * q_w), round(fy1 * q_h)
+        if min(x1 - x0, y1 - y0) < PART_MIN_SIDE:
+            continue
+        pts, des = orb_features(q[y0:y1, x0:x1])
+        if len(des) < 8:
+            continue
+        scored = [(hash_of[it.id], it) for it in items]
+        if len(scored) > SHORTLIST_FROM:
+            scored = _shortlist(archive, scored, des)
+        for hd, it in scored:
+            a_pts, a_des = archive.features(it.id)
+            inl, spread, q_in, a_in = _geometric(pts, des, a_pts, a_des, it.width, it.height)
+            if inl == 0:
+                continue
+            q_in = q_in + np.float32([x0, y0])
+            cand = Candidate(it.id, _label(inl, spread, hd), inl, round(spread, 3), hd, False, it.meta,
+                             _point_pairs(q_in, a_in, q_w, q_h, it.width, it.height, False),
+                             [fx0, fy0, fx1, fy1])
+            if _better(cand, best.get(it.id)):
+                best[it.id] = cand
+
+
 def match(archive: Archive, img: np.ndarray, top: int = 5) -> dict:
     q = normalise(img)
     items = archive.items()
     best: dict[int, Candidate] = {}
 
     q_h, q_w = q.shape[:2]
+    hash_of: dict[int, int] = {}
     for variant, mirrored in ((q, False), (cv2.flip(q, 1), True)):
         ph, dh = phash(variant), dhash(variant)
         pts, des = orb_features(variant)
         scored = [(min(hamming(ph, it.phash), hamming(dh, it.dhash)), it) for it in items]
+        if not mirrored:
+            hash_of = {it.id: hd for hd, it in scored}
         if len(scored) > SHORTLIST_FROM:
             scored = _shortlist(archive, scored, des)
         for hd, it in scored:
@@ -145,9 +188,11 @@ def match(archive: Archive, img: np.ndarray, top: int = 5) -> dict:
             inl, spread, q_in, a_in = _geometric(pts, des, a_pts, a_des, it.width, it.height)
             cand = Candidate(it.id, _label(inl, spread, hd), inl, round(spread, 3), hd, mirrored, it.meta,
                              _point_pairs(q_in, a_in, q_w, q_h, it.width, it.height, mirrored))
-            prev = best.get(it.id)
-            if prev is None or (LABEL_RANK[cand.label], -cand.inliers) < (LABEL_RANK[prev.label], -prev.inliers):
+            if _better(cand, best.get(it.id)):
                 best[it.id] = cand
+
+    if not any(c.label == "strong" for c in best.values()):
+        _part_search(archive, q, items, hash_of, best)
 
     ranked = sorted(best.values(), key=lambda c: (LABEL_RANK[c.label], -c.inliers, c.hash_distance))[:top]
     overall = ranked[0].label if ranked else "not_found"

@@ -165,6 +165,10 @@ docs/             GUIDE (collector, API, bot, review screen in detail), MODEL_CA
    up to 150 archive images are removed, so outlet logos and banners are not evidence.
 4. **Spread check**: inliers' convex hull must cover ≥8% of the archive image.
 5. **Mirror search**: the query is also tried flipped.
+6. **Part search**: if no candidate is `strong`, the 8 `PARTS` of the query (halves and quarters, slightly
+   overlapping; each at least `PART_MIN_SIDE` 120 px) are also tried, same thresholds. A part keeps the whole
+   query's hash distance, so parts add no hash matches. Found by the real pairs test (photos inside chat and
+   tweet screenshots); the candidate carries `part` [x0, y0, x1, y1].
 
 | Label | Rule |
 |---|---|
