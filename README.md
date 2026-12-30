@@ -144,8 +144,7 @@ flowchart LR
 1. **Shortlist.** In archives of more than 100 items, distinctive points (ORB) and image fingerprints (pHash, dHash)
    pick the likely candidates.
 2. **Compare geometry.** RANSAC checks whether one picture could be a crop, resize or rotation of the other.
-   Implausible fits are rejected, and the photo is also tried mirrored. If nothing matches strongly, parts of the
-   picture are tried too, for a photo inside a screenshot of a chat, a tweet or a collage.
+   Implausible fits are rejected, and the photo is also tried mirrored.
 3. **Guard against look-alikes.** Logos and banners shared by many archive images are filtered out, and the matched
    points must cover enough of the picture. A shared logo can still slip through, as likely happened once in our tests.
 

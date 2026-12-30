@@ -6,9 +6,9 @@ Stage 1  shortlist: archives above SHORTLIST_FROM items are cut to the SHORTLIST
 Stage 2  ORB + ratio test + RANSAC homography on candidates
          spread check: inliers must cover >= 8% of the archive image
          mirror search: query is also tried flipped
-         part search: if nothing is strong, parts of the query (halves, quarters) are also tried, so a
-         photo inside a screenshot, chat or collage of several panels can still be found. A part uses
-         the same thresholds; its hash distance is the whole query's, so parts add no hash matches.
+         part search (off by default; ERI_PART_SEARCH=1 turns it on): if nothing is strong, parts of the
+         query (halves, quarters) are also tried, so a photo inside a screenshot, chat or collage of several
+         panels can still be found. Same thresholds; a part keeps the whole query's hash distance.
 Labels   strong / possible / not_found. No combined "fake score".
 Points   every candidate carries its RANSAC inlier pairs [qx, qy, ax, ay] as fractions (0-1) of the
          submitted image and of the archive image, so a review screen can draw the matched points on
@@ -17,6 +17,7 @@ Points   every candidate carries its RANSAC inlier pairs [qx, qy, ax, ay] as fra
 """
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass, field
 
 import cv2
@@ -42,6 +43,9 @@ VOTE_K, VOTE_MAX_DIST = 3, 64
 PARTS = ((0, 0, 1, .6), (0, .4, 1, 1), (0, 0, .6, 1), (.4, 0, 1, 1),
          (0, 0, .6, .6), (.4, 0, 1, .6), (0, .4, .6, 1), (.4, .4, 1, 1))
 PART_MIN_SIDE = 120    # skip parts smaller than this (px): too few features to be evidence
+# Off: on the full eval (30 Dec 2026) parts matched fact-checkers' "False" stamps between unrelated images
+# (2 new false strong in 174 negatives). Kept for the experiment; see docs/EVALUATION_REPORT.md.
+PART_SEARCH = os.environ.get("ERI_PART_SEARCH", "") == "1"
 
 LABEL_RANK = {"strong": 0, "possible": 1, "not_found": 2}
 
@@ -191,7 +195,7 @@ def match(archive: Archive, img: np.ndarray, top: int = 5) -> dict:
             if _better(cand, best.get(it.id)):
                 best[it.id] = cand
 
-    if not any(c.label == "strong" for c in best.values()):
+    if PART_SEARCH and not any(c.label == "strong" for c in best.values()):
         _part_search(archive, q, items, hash_of, best)
 
     ranked = sorted(best.values(), key=lambda c: (LABEL_RANK[c.label], -c.inliers, c.hash_distance))[:top]

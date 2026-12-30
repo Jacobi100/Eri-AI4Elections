@@ -123,7 +123,26 @@ fact-check images as distractors, so the original has to beat them. Recall@1 cou
 checked by hand and recorded next to it. Candidate cases (Dubawa, CDD, TheCable, ICIR, Africa Check; recycled and
 edited photos) are listed in `eval/realpairs_candidates.csv`. The images stay on the team's machine (AGENTS.md rule 10).
 
-Results: `[fill in]` (pairs, recall@1 with 95% interval, per kind, and against Google Lens).
+Results (30 Dec 2026, part search off): 6 pairs, all recycled photos: P02 (Dubawa), P08 (ICIR), P13, P14, P15
+(FactCheckHub) and P17 (Africa Check). The archive held the 7 originals (P02 has two) and 1 distractor, a different
+photo of the same Kwankwaso rally as P14. Recall@1 **4 of 6, 67% (30–90%)**; recall@5 the same; wrong match **0 of 6
+(0–39%)**. Found: a 2019 news page screenshot under a cookie banner (P08), a tweet screenshot (P13), a 165 px copy
+under the fact-checker's stamp (P14) and one photo inside a 5-photo collage (P17). Missed: P02 (a tweet holding 4
+photos) and P15 (a WhatsApp screenshot of 2 panels), both photos split into panels inside a screenshot. Google Lens
+was checked by hand on 1 pair (P14): both found it. With 6 pairs and an archive of 8 items the intervals are wide,
+and "no wrong match" says little; more pairs and a larger set of distractors are needed.
+
+Two more candidates were "same event, different photo" (P14's first two originals, from Premium Times and a blog):
+Ẹ̀rí returned `not_found` (0 matched points) for both, which is correct, since it matches the same photo only. Both
+became distractors.
+
+**Experiment: part search (off).** To catch photos split into panels, the matcher was given an optional step that
+also tries halves and quarters of the query when nothing is `strong` (`ERI_PART_SEARCH=1`). On the real pairs it
+found all 6 (P02 and P15 too). On the full eval (archive of 738, seed 0) recall@1 was 96% (93–98%) against 95%,
+but the negatives gained 3 `strong`: on review, 1 was the same photo reused and 2 were unrelated images that both
+carried FactCheckHub's "False" stamp, which a quarter of the image had matched. Mean query time rose from 0.73 s to
+1.95 s. It stays off. A fix to try after submission: remove fact-checkers' stamps as boilerplate, or let a part
+reach `possible` at most.
 
 ## 5. Human-in-the-loop impact
 
@@ -134,7 +153,7 @@ either. The plan is timed checks with fact-checkers on their own past cases.
 ## 6. Robustness
 
 Covered: the 8 degradations above for images; paraphrase, typos and code-switching for claims. Not tested: heavy
-edits, collages, large overlays, AI-regenerated images, real WhatsApp re-shares paired with their originals, and
+edits, large overlays, AI-regenerated images, collages beyond the real pairs above, and
 Telegram or the web app on a slow connection.
 
 ## 7. Usability and accessibility testing
@@ -150,6 +169,8 @@ done.
   archive images to be removed as boilerplate.
 - Hash-only `possible`: three unrelated images flagged on hash distance 6–8 with 0 matched points, one
   only after mirroring. Likely flat graphics or plain backgrounds.
+- Photos split into panels inside a screenshot (real pairs P02 and P15): no single fit covers the panels, so the
+  copy is `not_found`. Part search found both but was switched off (see Real viral copies).
 - Thresholds were not changed on these cases, to avoid tuning on the test set. Candidate fixes for
   after submission: a higher spread minimum for `strong`, and a stricter hash-only rule.
 

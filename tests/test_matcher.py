@@ -175,7 +175,21 @@ def _chat_screenshot(top_scene, bottom_scene):
     return canvas
 
 
-def test_part_search_finds_a_photo_inside_a_two_panel_screenshot(built):
+@pytest.fixture
+def part_search(monkeypatch):
+    import eri.matcher.match as m
+    monkeypatch.setattr(m, "PART_SEARCH", True)
+
+
+def test_part_search_is_off_by_default():
+    import os
+
+    import eri.matcher.match as m
+    if os.environ.get("ERI_PART_SEARCH") != "1":
+        assert m.PART_SEARCH is False
+
+
+def test_part_search_finds_a_photo_inside_a_two_panel_screenshot(built, part_search):
     arch, _, _ = built
     shot = _chat_screenshot(scene(3), scene(3))
     rep = match(arch, shot, top=5)
@@ -187,21 +201,19 @@ def test_part_search_finds_a_photo_inside_a_two_panel_screenshot(built):
     assert all(x0 <= qx <= x1 and y0 <= qy <= y1 for qx, qy, _, _ in best["points"])
 
 
-def test_whole_screenshot_alone_does_not_match(built, monkeypatch):
-    """Guards the test above: without part search this screenshot is not strong."""
-    import eri.matcher.match as m
+def test_whole_screenshot_alone_does_not_match(built):
+    """Guards the test above, and is the default: without part search this screenshot is not strong."""
     arch, _, _ = built
-    monkeypatch.setattr(m, "PARTS", ())
     assert match(arch, _chat_screenshot(scene(3), scene(3)), top=5)["label"] != "strong"
 
 
-def test_part_search_not_used_when_the_whole_image_matches(built):
+def test_part_search_not_used_when_the_whole_image_matches(built, part_search):
     arch, images, _ = built
     rep = match(arch, load_image(images / "a005.png"), top=5)
     assert rep["label"] == "strong" and rep["candidates"][0]["part"] is None
 
 
-def test_part_search_never_strong_on_unrelated_screenshots(built):
+def test_part_search_never_strong_on_unrelated_screenshots(built, part_search):
     arch, _, _ = built
     for seed in range(4):
         shot = _chat_screenshot(scene(2000 + seed), scene(3000 + seed))
