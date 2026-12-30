@@ -180,7 +180,9 @@ python -m eval.run_claims_eval --tune      # weight and thresholds from the tuni
 python -m eval.run_claims_eval             # test families only; writes data/claims_eval_results.json
 ```
 
-Real viral copies: put the images in `data/realpairs/queries/` and `data/realpairs/originals/` (and distractors in
+Real viral copies: `python -m eval.fetch_realpairs` downloads each listed fact-check's images, with captions, into
+`data/realpairs/raw/<pair_id>/`. A person picks the viral copy and the original from each folder (or finds the original
+at the source the fact-check names) and puts them in `data/realpairs/queries/` and `data/realpairs/originals/` (and distractors in
 `data/realpairs/distractors/`), copy `eval/realpairs_candidates.csv` to `data/realpairs/pairs.csv` with the file names
 filled in, then run `python -m eval.run_realpairs --root data/realpairs`.
 

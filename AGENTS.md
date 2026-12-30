@@ -143,6 +143,7 @@ eval/
                   pHash/dHash-only baseline
   run_claims_eval.py  claim matching per language and kind, test families only; --tune on the others
   run_realpairs.py    real viral copies from fact-checks vs their originals; Google Lens column checked by hand
+  fetch_realpairs.py  downloads the listed fact-checks' images (polite client) for a person to pick pairs from
   claims/         claim families, variants (en, pcm, mixed), unseen claims; make_typos.py
 tests/            pytest; synthetic.py makes test scenes with a shared fake logo
 data/             GITIGNORED: archive/, images/, uploads/, negatives/
@@ -201,6 +202,7 @@ python -m eri.retention                     # schedule hourly
 python -m eri.claims download               # once: embedding model (about 470 MB) into data/models
 python -m eval.run_claims_eval --tune       # claim thresholds from the tuning families
 python -m eval.run_claims_eval              # per-language claim matching results, test families
+python -m eval.fetch_realpairs              # images of the listed fact-checks into data/realpairs/raw/, to pick from
 python -m eval.run_realpairs --root data/realpairs   # real viral copies vs the originals fact-checks named
 ```
 
