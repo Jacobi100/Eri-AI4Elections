@@ -17,7 +17,8 @@ committed, AGENTS.md rule 10):
 pairs.csv columns:
     pair_id          short id, e.g. P01
     query            file name in queries/
-    original         file name in originals/
+    original         file name in originals/; when the copy holds several originals (a post with a grid of
+                     photos), list each, separated by |, and the pair counts as found if any of them ranks first
     kind             recycled (an old photo with a new claim) or edited (a doctored copy of an original)
     outlet           the fact-checker, e.g. Dubawa
     fact_check_url   the fact-check article
@@ -67,12 +68,16 @@ def read_pairs(path: Path) -> list[dict]:
     return rows
 
 
+def originals_of(pair: dict) -> list[str]:
+    return [o.strip() for o in pair["original"].split("|") if o.strip()]
+
+
 def build_archive(root: Path, pairs: list[dict], work: Path) -> Archive:
     """One archive from the originals the pairs name plus every distractor image."""
     images = work / "images"
     images.mkdir(parents=True)
     rows = []
-    for name in sorted({p["original"] for p in pairs}):
+    for name in sorted({o for p in pairs for o in originals_of(p)}):
         src = root / "originals" / name
         if not src.is_file():
             raise FileNotFoundError(f"original not found: {src}")
@@ -103,9 +108,9 @@ def run_pair(archive: Archive, root: Path, pair: dict) -> dict:
     t = time.perf_counter()
     rep = match(archive, load_image(src), top=5)
     seconds = time.perf_counter() - t
-    target = f"original__{pair['original']}"
+    targets = {f"original__{o}" for o in originals_of(pair)}
     cands = rep["candidates"]
-    rank = next((i + 1 for i, c in enumerate(cands) if c["meta"].get("file") == target), None)
+    rank = next((i + 1 for i, c in enumerate(cands) if c["meta"].get("file") in targets), None)
     orig = cands[rank - 1] if rank else None
     top = cands[0] if cands else None
     return {
@@ -160,7 +165,7 @@ def evaluate(root: Path, pairs_file: Path) -> dict:
         archive = build_archive(root, pairs, Path(tmp))
         size = len(archive)
         results = [run_pair(archive, root, p) for p in pairs]
-    return {"archive_size": size, "originals": len({p["original"] for p in pairs}),
+    return {"archive_size": size, "originals": len({o for p in pairs for o in originals_of(p)}),
             "results": results, "summary": summarise(results)}
 
 

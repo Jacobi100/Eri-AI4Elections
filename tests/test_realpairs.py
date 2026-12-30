@@ -70,3 +70,12 @@ def test_bad_rows_are_refused(tmp_path, bad):
         wr.writerow(row)
     with pytest.raises(ValueError):
         read_pairs(tmp_path / "pairs.csv")
+
+
+def test_a_copy_holding_several_originals_counts_when_any_ranks_first(tmp_path):
+    import numpy as np  # a 2x2 post: two originals and two photos not in the archive
+    grid = np.vstack([np.hstack([scene(1), scene(2)]), np.hstack([scene(201), scene(202)])])
+    _setup(tmp_path, [["P05", "grid.jpg", "o1.png|o2.png", "recycled", "Synthetic", "", "", "", "crops of the post"]])
+    cv2.imwrite(str(tmp_path / "queries/grid.jpg"), grid)
+    r = evaluate(tmp_path, tmp_path / "pairs.csv")["results"][0]
+    assert r["rank"] == 1 and r["found"] and not r["wrong_match"]
