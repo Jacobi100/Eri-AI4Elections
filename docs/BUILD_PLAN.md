@@ -277,7 +277,7 @@ The agent assists; the user does these:
 | Telegram bot (photos, English) | Done | merged | |
 | Docs in organiser templates | Done | PR #2 | |
 | Evidence and learn loop | Done | PR #3 | |
-| Real eval, baseline, intervals, negatives review | Done | PR #4 | 95% vs 33% baseline; false strong 0.6% |
+| Real eval, baseline, intervals, negatives review | Done | PR #4 | 95% vs 33% baseline; false strong 1.1% (corrected 30 Dec from 0.6%) |
 | B1 Claim matching | Done | PR #5 | 16 families; ONNX MiniLM + char TF-IDF; Pidgin reviewed 4 Dec; recall@1 94% (87–98%) vs 83% baseline; pcm 88% (64–96%); 0 wrong strong |
 | B2 Bot upgrade | Done; Pidgin reviewed 5 Dec | `feat/bot-review` | Confirm N / Reject: none match; API: submitter-only (403), claim decisions logged with family_id, /me/settings; replies in en/pcm; photo + caption = two replies |
 | B3 Web review screen | Built; Pidgin reviewed 7 Dec; screenshots wait for the team's approval | `feat/web-review` | `/app`: sign in, check photo or text, report with side-by-side matched points, decisions, reports list, account; no HTMX (plain forms + small script); CSP, CSRF, signed cookie; public landing page at `/` with a browser-only demo |

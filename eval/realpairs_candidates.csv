@@ -1,0 +1,19 @@
+pair_id,query,original,kind,outlet,fact_check_url,original_source,lens_found,notes
+P01,,,recycled,Dubawa,https://dubawa.org/old-photo-used-to-claim-electoral-violence-in-bayelsa/,2019 photo found with TinEye,,dropped: the article shows only a stock cover; the viral photo is in an X post
+P02,,,recycled,Dubawa,https://dubawa.org/2019-videos-recirculated-to-depict-massive-turnout-for-tinubu-in-katsina/,"Buhari campaign in Katsina, February 2019",,viral copy is a 4-photo post; originals are crops of it
+P03,,,recycled,Dubawa,https://dubawa.org/anambradecides2025-misleading-money-stuffed-bag-unrelated-to-anambra-election/,"Premium Times and Sahara TV, 9 March 2019",,dropped: stock cover only; see P11 (TheCable) for the same photo
+P04,,,recycled,Dubawa,https://dubawa.org/image-of-abdullahi-ganduje-arriving-osun-state-election-misleading/,"Arewa Radio Facebook post, 30 March 2023",,dropped: the article shows only a portrait cover
+P05,,,recycled,Dubawa,https://dubawa.org/old-pictures-recirculated-to-claim-electoral-violence-in-imo/,"Tribune Online, Ebonyi incident of 2 October 2023",,dropped: stock cover only (map of Imo)
+P06,,,recycled,CDD,https://cddfactcheck.org/fact-check-old-photo-falsely-linked-to-violence-in-the-anambra-election,"Facebook page post, 18 June 2018",,Anambra 2025
+P07,,,recycled,TheCable,https://factcheck.thecable.ng/fact-check-images-alleging-disruption-of-edo-election-are-from-2019-2023-polls,2019 general election (images 1 and 3); 2023 Oba Elegushi polling unit (image 2),,Edo 2024; three pairs from one article
+P08,,,recycled,ICIR,https://www.icirnigeria.org/?p=78039,"Newsweek, South Africa, April 2015",,Kogi and Bayelsa 2019
+P09,,,edited,Africa Check,https://africacheck.org/fact-checks/meta-programme-fact-checks/image-nigerian-politician-kwankwaso-wearing-president,"NNPP Facebook page, November 2022",,cap replaced with a Tinubu hat
+P10,,,edited,Dubawa,https://dubawa.org/manipulated-image-used-to-depict-peter-obi-bowing-before-president-bola-ahmed-tinubu/,"Tinubu and Dangote handshake, 26 April 2023",,Obi added to the photo
+P11,,,recycled,TheCable,https://www.thecable.ng/misinfo-alert-adc-vanguard-uses-2019-photo-to-allege-vote-buying-in-anambra-guber-election,"EFCC cash seizure in Makurdi, Benue, 2019 elections",,Anambra 2025 money bag (same photo as P03)
+P12,,,recycled,The Guardian,https://guardian.ng/?p=2031104,"posted by the actor himself in 2022, from a movie set",,"Oworu bloodied, Lagos 2023"
+P13,,,recycled,FactCheckHub,https://www.icirnigeria.org/viral-image-of-osinbajo-dispensing-fuel-has-been-online-since-2017/,"news sites, 25 December 2017",,Osinbajo at a filling station
+P14,,,recycled,FactCheckHub,https://www.icirnigeria.org/old-photo-of-kwankwaso-supporters-resurfaces-online-as-he-visits-gombe-state/,"Kwankwaso's declaration in Abuja, 29 August 2018",,crowd shared as Gombe 2022
+P15,,,recycled,FactCheckHub,https://www.icirnigeria.org/old-photo-of-wads-of-dollar-notes-resurfaces-online-sparks-misinformation-about-pdp-presidential-primary/,online since 2015,,"PDP envelope of dollars, primaries 2022"
+P16,,,recycled,Africa Check,https://africacheck.org/fact-checks/meta-programme-fact-checks/photos-do-not-show-nigerias-ruling-apc-governors-emergency,"APC governors' meeting in Birnin Kebbi, news outlets from 7 July 2026",,"Osun 2026; Africa Check blocks scripts, save by hand"
+P17,,,recycled,Africa Check,https://africacheck.org/fact-checks/meta-programme-fact-checks/old-unrelated-photos-used-false-claim-boko-haram-took-over,"AFP photo of Chadian soldiers, January 2020; iStock photo, 22 May 2019",,"Boko Haram and INEC offices, 2023; save by hand"
+P18,,,recycled,Africa Check,https://africacheck.org/fact-checks/meta-programme-fact-checks/old-photo-used-evidence-claim-suspended-governor-nigerias,photo of Fubara and Wike from 2022,,Rivers 2025; save by hand

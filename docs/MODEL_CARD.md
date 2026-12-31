@@ -12,7 +12,7 @@
 | What it does | Given a suspicious election image, finds where the same picture appeared before in an archive of published Nigerian fact-checks, and shows the source, date and matching signals for a human to judge. Given a text (a caption, a forwarded message, a typed claim, in English or Nigerian Pidgin), shows which known claims it most resembles, or that it found no close match |
 | Track and problem statement | Track 1, AI and Trustworthy Electoral Information. 1B (claim matching), extended from text to images (video is planned, not built), following 1D's principle of guiding verification "rather than issuing a fake/real verdict" |
 | Type | Image matching: classical computer vision, no neural network. Claim matching: character n-gram TF-IDF plus a pretrained multilingual sentence-embedding model, used as published (no training or fine-tuning by the team) |
-| Components | pHash and dHash; an LSH index of ORB descriptors that shortlists candidates in large archives; ORB local features; brute-force matching with a ratio test; RANSAC homography and a plausibility check; suppression of features shared across many archive images; a spread check; a search of the mirrored image. Claim matching (`eri/claims/`): character 3–5-gram TF-IDF (wording similarity) and `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` run locally through ONNX Runtime (meaning similarity), against 207 known claim texts in 16 claim families |
+| Components | pHash and dHash; an LSH index of ORB descriptors that shortlists candidates in large archives; ORB local features; brute-force matching with a ratio test; RANSAC homography and a plausibility check; suppression of features shared across many archive images; a spread check; a search of the mirrored image. A search of parts of the image (for photos inside screenshots) was built and tested but is off: it raised false strong matches (`docs/EVALUATION_REPORT.md`, Real viral copies). Claim matching (`eri/claims/`): character 3–5-gram TF-IDF (wording similarity) and `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` run locally through ONNX Runtime (meaning similarity), against 207 known claim texts in 16 claim families |
 | Interfaces | FastAPI service with per-reviewer keys (`POST /submit` for images, `POST /claims/match` for text); Telegram bot (private chats, allow-listed reviewers, replies in English or Nigerian Pidgin by the reviewer's choice): a photo runs image matching, a text message runs claim matching, a photo with a caption runs both; Confirm and Reject buttons record the submitting reviewer's decision; web review screen at `/app` (sign-in with a reviewer key, or as a guest on the sample archive only; side-by-side evidence with numbered matched points, decisions by the submitting reviewer only, reports list, English or Pidgin); public landing page at `/` whose demo is a separate, simplified matcher in the visitor's browser, not this model |
 | Planned components | Video keyframe matching; an EC8A comparator on synthetic sheets only. Neither is built |
 | Version and date | 0.4 prototype, 16 December 2026 |
@@ -89,7 +89,7 @@ here has its original in the archive; images that are not in it are measured bel
 
 | Negatives | n | Result |
 |---|---|---|
-| Fact-check images 2019–2022, not in the archive | 181 | After human review, 7 strong matches were the same photo reused (correct, removed). On the remaining 174: false strong 0.6% (1, 95% CI 0.1–3.2%); false match 2.3% (4, 0.9–5.8%) |
+| Fact-check images 2019–2022, not in the archive | 181 | After human review, 6 strong matches were the same photo reused (correct, removed). On the remaining 175: false strong 1.1% (2, 95% CI 0.3–4.1%); false match 2.9% (5, 1.2–6.5%) |
 
 **Language slices (claim matching).** Image matching has no language. Claim matching is tested on the 8 test
 families only (the other 8 chose the weight and thresholds), with 15 unseen claims that should get `not_found`.
@@ -128,8 +128,9 @@ are removed from the negatives automatically.
 | Flat graphics | Diagrams, plain backgrounds | Few local features, weaker matching | Fact-checkers |
 | Not tested | Heavy edits, collages, large overlays, AI-regenerated images | Unknown; likely missed | The public |
 
-Human review of the negatives (team, 2 Dec 2026): 7 of the 8 `strong` were the same photo reused years later
-(correct matches, removed); 1 `strong` was wrong, from a shared element such as a logo or header; the 3
+Human review of the negatives (team, 2 Dec 2026, corrected 30 Dec 2026): 6 of the 8 `strong` were the same photo
+reused years later (correct matches, removed); 2 `strong` were wrong, from shared elements such as a logo or header
+(one, an INEC logo over a blurred crowd, was first counted as a reuse); the 3
 `possible` were wrong, on hash distance alone with 0 matched points. Details in `docs/EVALUATION_REPORT.md`
 section 8. The failures are described in text, without screenshots: they are real published images, and test
 copies are never published.

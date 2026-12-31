@@ -38,4 +38,4 @@ recognition, monitors no private groups and takes no action by itself.
 
 **Success looks like:** a shorter time to trace a photo with Ẹ̀rí than without it (not measured yet); high recall@1 on
 WhatsApp-style copies (currently 90% on a 30-image sample); zero false `strong` matches confirmed by human review
-(currently 1 in 174 unrelated images).
+(currently 2 in 175 unrelated images).

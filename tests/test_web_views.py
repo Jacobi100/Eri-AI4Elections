@@ -31,8 +31,15 @@ def test_session_round_trip_and_tamper():
 
 
 def test_cookie_never_holds_the_key():
-    cookie, _ = Signer("secret").issue("amina")
-    assert "key" not in cookie.lower()
+    """The cookie carries only reviewer, expiry and CSRF token; never the reviewer key or the secret.
+    (Checks the decoded body: a random signature can contain the letters "key" by chance.)"""
+    import json
+
+    from eri.web.session import _unb64
+    cookie, _ = Signer("s3cret-value").issue("amina")
+    body = json.loads(_unb64(cookie.split(".")[0]))
+    assert set(body) == {"r", "e", "c"}
+    assert "s3cret-value" not in json.dumps(body)
 
 
 def test_csrf():

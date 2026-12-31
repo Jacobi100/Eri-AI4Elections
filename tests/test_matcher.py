@@ -1,6 +1,7 @@
 import json
 
 import cv2
+import numpy as np
 import pytest
 
 from eri.matcher.archive import Archive
@@ -159,3 +160,62 @@ def test_descriptor_votes_rank_the_source_first_and_refresh_on_add(tmp_path):
     votes = arch.descriptor_votes(des, k=3, max_dist=64)
     assert max(votes, key=votes.get) == new_id
     assert arch.descriptor_votes(des[:0], k=3, max_dist=64) == {}
+
+
+def _chat_screenshot(top_scene, bottom_scene):
+    """A busy screenshot (chat or feed) with two small panels from one photo at different places and scales.
+    The busy background takes most of the query's features, so the whole image does not match; a part does
+    (real case: P15 in the real pairs test)."""
+    bg = np.vstack([np.hstack([scene(9000 + i * 2 + j) for j in range(2)]) for i in range(2)])
+    canvas = cv2.resize(bg, (720, 980))
+    top = cv2.resize(top_scene[:300], (360, 168))
+    bottom = cv2.resize(bottom_scene[180:], (320, 150))
+    canvas[60:228, 40:400] = top
+    canvas[500:650, 300:620] = bottom
+    return canvas
+
+
+@pytest.fixture
+def part_search(monkeypatch):
+    import eri.matcher.match as m
+    monkeypatch.setattr(m, "PART_SEARCH", True)
+
+
+def test_part_search_is_off_by_default():
+    import os
+
+    import eri.matcher.match as m
+    if os.environ.get("ERI_PART_SEARCH") != "1":
+        assert m.PART_SEARCH is False
+
+
+def test_part_search_finds_a_photo_inside_a_two_panel_screenshot(built, part_search):
+    arch, _, _ = built
+    shot = _chat_screenshot(scene(3), scene(3))
+    rep = match(arch, shot, top=5)
+    best = rep["candidates"][0]
+    assert rep["label"] == "strong"
+    assert best["meta"]["file"] == "a003.png"
+    assert best["part"] is not None        # found through a part, not the whole screenshot
+    x0, y0, x1, y1 = best["part"]          # its points lie inside that part of the screenshot
+    assert all(x0 <= qx <= x1 and y0 <= qy <= y1 for qx, qy, _, _ in best["points"])
+
+
+def test_whole_screenshot_alone_does_not_match(built):
+    """Guards the test above, and is the default: without part search this screenshot is not strong."""
+    arch, _, _ = built
+    assert match(arch, _chat_screenshot(scene(3), scene(3)), top=5)["label"] != "strong"
+
+
+def test_part_search_not_used_when_the_whole_image_matches(built, part_search):
+    arch, images, _ = built
+    rep = match(arch, load_image(images / "a005.png"), top=5)
+    assert rep["label"] == "strong" and rep["candidates"][0]["part"] is None
+
+
+def test_part_search_never_strong_on_unrelated_screenshots(built, part_search):
+    arch, _, _ = built
+    for seed in range(4):
+        shot = _chat_screenshot(scene(2000 + seed), scene(3000 + seed))
+        rep = match(arch, shot, top=5)
+        assert rep["label"] != "strong", seed

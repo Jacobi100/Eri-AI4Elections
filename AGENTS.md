@@ -142,6 +142,8 @@ eval/
   run_eval.py     recall@1, recall@5, found, wrong match, false match rate; Wilson 95% CIs;
                   pHash/dHash-only baseline
   run_claims_eval.py  claim matching per language and kind, test families only; --tune on the others
+  run_realpairs.py    real viral copies from fact-checks vs their originals; Google Lens column checked by hand
+  fetch_realpairs.py  downloads the listed fact-checks' images (polite client) for a person to pick pairs from
   claims/         claim families, variants (en, pcm, mixed), unseen claims; make_typos.py
 tests/            pytest; synthetic.py makes test scenes with a shared fake logo
 data/             GITIGNORED: archive/, images/, uploads/, negatives/
@@ -163,6 +165,11 @@ docs/             GUIDE (collector, API, bot, review screen in detail), MODEL_CA
    up to 150 archive images are removed, so outlet logos and banners are not evidence.
 4. **Spread check**: inliers' convex hull must cover ≥8% of the archive image.
 5. **Mirror search**: the query is also tried flipped.
+6. **Part search (off by default; `ERI_PART_SEARCH=1`)**: if no candidate is `strong`, the 8 `PARTS` of the query (halves and quarters, slightly
+   overlapping; each at least `PART_MIN_SIDE` 120 px) are also tried, same thresholds. A part keeps the whole
+   query's hash distance, so parts add no hash matches. Found by the real pairs test (photos inside chat and
+   tweet screenshots); the candidate carries `part` [x0, y0, x1, y1]. Off because on the full eval
+   (30 Dec 2026) parts matched fact-checkers' "False" stamps between unrelated images (2 new false strong).
 
 | Label | Rule |
 |---|---|
@@ -200,6 +207,8 @@ python -m eri.retention                     # schedule hourly
 python -m eri.claims download               # once: embedding model (about 470 MB) into data/models
 python -m eval.run_claims_eval --tune       # claim thresholds from the tuning families
 python -m eval.run_claims_eval              # per-language claim matching results, test families
+python -m eval.fetch_realpairs              # images of the listed fact-checks into data/realpairs/raw/, to pick from
+python -m eval.run_realpairs --root data/realpairs   # real viral copies vs the originals fact-checks named
 ```
 
 Manifest CSV columns: `file, source_url, outlet, published, title, description` (required), plus

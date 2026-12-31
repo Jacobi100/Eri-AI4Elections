@@ -28,17 +28,19 @@ queries and negatives and reports it under `baseline`.
 | System | Recall@1 | Recall@5 | False match rate on negatives |
 |---|---|---|---|
 | pHash/dHash only | 33% (27–39%) | 33% | 1.1% (0–4%), on all 181 before review |
-| Full pipeline | 95% (92–97%) | 96% | 2.3% (0.9–5.8%), of which strong 0.6% (0.1–3.2%), on 174 after review |
+| Full pipeline | 95% (92–97%) | 96% | 2.9% (1.2–6.5%), of which strong 1.1% (0.3–4.1%), on 175 after review |
 
 Negatives: 181 fact-check images from 2019–2022 (7 near-copies of archive items left out automatically).
-Before review the pipeline reported 8 `strong` and 3 `possible`. Human review (team, 2 Dec 2026): 7 of
-the 8 `strong` were the same photo reused in a later fact-check, years apart and often by another
+Before review the pipeline reported 8 `strong` and 3 `possible`. Human review (team, 2 Dec 2026, corrected on
+30 Dec 2026): 6 of the 8 `strong` were the same photo reused in a later fact-check, years apart and often by another
 outlet (e.g. a 2020 photo of an Ondo candidate reused in 2024; PVC photos from 2021–2022 reused in 2026),
-so they are correct matches and were removed from the negatives. 1 `strong` was wrong: 168 matched points
-concentrated in 8% of the image, consistent with a shared element such as a logo or header. All 3
-`possible` were wrong: 0 matched points, flagged on hash distance 6–8 alone. On the remaining 174
-negatives: false strong rate 0.6% (1 of 174, 95% CI 0.1–3.2%); false match rate 2.3% (4 of 174,
-0.9–5.8%). The baseline's 1.1% (0–4%) was measured on all 181 before review.
+so they are correct matches and were removed from the negatives. 2 `strong` were wrong. One had 168 matched points
+concentrated in 8% of the image, consistent with a shared element such as a logo or header. The other, first
+counted as a reuse, is a blurred crowd photo with the INEC logo on top, matched to an image of the logo alone; a
+second look on 30 Dec 2026 moved it to wrong. All 3
+`possible` were wrong: 0 matched points, flagged on hash distance 6–8 alone. On the remaining 175
+negatives: false strong rate 1.1% (2 of 175, 95% CI 0.3–4.1%); false match rate 2.9% (5 of 175,
+1.2–6.5%). The first review reported 0.6% (1 of 174) and 2.3% (4 of 174). The baseline's 1.1% (0–4%) was measured on all 181 before review.
 
 ## 4. Results
 
@@ -114,6 +116,36 @@ Limits of this test: the queries are synthetic and were drafted with AI assistan
 words, which favours the wording signal. The Pidgin and mixed rows were reviewed by Ogundokun EL Mustapha Abimbola (Team Ẹ̀rí) on 4 Dec 2026 (one reviewer;
 4 of 58 texts corrected). Slices of 8–16 queries give wide intervals. Real captions and forwarded messages were not tested.
 
+### Real viral copies
+
+Method (`eval/run_realpairs.py`): copies that really circulated, as shown in published Nigerian fact-checks, are
+searched against the originals the fact-checkers traced them to. The archive holds those originals plus unrelated
+fact-check images as distractors, so the original has to beat them. Recall@1 counts the original ranked first with a
+`strong` or `possible` label, as above. For each copy, whether Google Lens found the original from the same copy is
+checked by hand and recorded next to it. Candidate cases (Dubawa, CDD, TheCable, ICIR, Africa Check; recycled and
+edited photos) are listed in `eval/realpairs_candidates.csv`. The images stay on the team's machine (AGENTS.md rule 10).
+
+Results (30 Dec 2026, part search off): 6 pairs, all recycled photos: P02 (Dubawa), P08 (ICIR), P13, P14, P15
+(FactCheckHub) and P17 (Africa Check). The archive held the 7 originals (P02 has two) and 1 distractor, a different
+photo of the same Kwankwaso rally as P14. Recall@1 **4 of 6, 67% (30–90%)**; recall@5 the same; wrong match **0 of 6
+(0–39%)**. Found: a 2019 news page screenshot under a cookie banner (P08), a tweet screenshot (P13), a 165 px copy
+under the fact-checker's stamp (P14) and one photo inside a 5-photo collage (P17). Missed: P02 (a tweet holding 4
+photos) and P15 (a WhatsApp screenshot of 2 panels), both photos split into panels inside a screenshot. Google Lens
+was checked by hand on 1 pair (P14): both found it. With 6 pairs and an archive of 8 items the intervals are wide,
+and "no wrong match" says little; more pairs and a larger set of distractors are needed.
+
+Two more candidates were "same event, different photo" (P14's first two originals, from Premium Times and a blog):
+Ẹ̀rí returned `not_found` (0 matched points) for both, which is correct, since it matches the same photo only. Both
+became distractors.
+
+**Experiment: part search (off).** To catch photos split into panels, the matcher was given an optional step that
+also tries halves and quarters of the query when nothing is `strong` (`ERI_PART_SEARCH=1`). On the real pairs it
+found all 6 (P02 and P15 too). On the full eval (archive of 738, seed 0) recall@1 was 96% (93–98%) against 95%,
+but the negatives gained 3 `strong`: on review, 1 was the same photo reused and 2 were unrelated images that both
+carried FactCheckHub's "False" stamp, which a quarter of the image had matched. Mean query time rose from 0.73 s to
+1.95 s. It stays off. A fix to try after submission: remove fact-checkers' stamps as boilerplate, or let a part
+reach `possible` at most.
+
 ## 5. Human-in-the-loop impact
 
 Not measured. There was no timed comparison of tracing with and without Ẹ̀rí, so no time saving is claimed. Agreement
@@ -123,7 +155,7 @@ either. The plan is timed checks with fact-checkers on their own past cases.
 ## 6. Robustness
 
 Covered: the 8 degradations above for images; paraphrase, typos and code-switching for claims. Not tested: heavy
-edits, collages, large overlays, AI-regenerated images, real WhatsApp re-shares paired with their originals, and
+edits, large overlays, AI-regenerated images, collages beyond the real pairs above, and
 Telegram or the web app on a slow connection.
 
 ## 7. Usability and accessibility testing
@@ -137,8 +169,12 @@ done.
 - Shared element, not the same photo: 168 matched points packed into 8% of the archive image (the
   spread minimum) produced a wrong `strong`. Likely an INEC logo or website header appearing in too few
   archive images to be removed as boilerplate.
+- INEC logo over a different photo: a blurred crowd photo carrying the INEC logo got `strong` against an image of
+  the logo alone. First counted as a reuse; corrected on 30 Dec 2026.
 - Hash-only `possible`: three unrelated images flagged on hash distance 6–8 with 0 matched points, one
   only after mirroring. Likely flat graphics or plain backgrounds.
+- Photos split into panels inside a screenshot (real pairs P02 and P15): no single fit covers the panels, so the
+  copy is `not_found`. Part search found both but was switched off (see Real viral copies).
 - Thresholds were not changed on these cases, to avoid tuning on the test set. Candidate fixes for
   after submission: a higher spread minimum for `strong`, and a stricter hash-only rule.
 
@@ -169,6 +205,12 @@ python -m eval.run_claims_eval --tune      # weight and thresholds from the tuni
 python -m eval.run_claims_eval             # test families only; writes data/claims_eval_results.json
 ```
 
+Real viral copies: `python -m eval.fetch_realpairs` downloads each listed fact-check's images, with captions, into
+`data/realpairs/raw/<pair_id>/`. A person picks the viral copy and the original from each folder (or finds the original
+at the source the fact-check names) and puts them in `data/realpairs/queries/` and `data/realpairs/originals/` (and distractors in
+`data/realpairs/distractors/`), copy `eval/realpairs_candidates.csv` to `data/realpairs/pairs.csv` with the file names
+filled in, then run `python -m eval.run_realpairs --root data/realpairs`.
+
 Environment: Linux 6.18 under WSL2 (Windows), Python 3.14.4, Intel Core i5-7300U @ 2.60 GHz. Runtime: 0.73 s mean per query, 7.71 s max (421 queries);
 total wall time was not recorded.
 
@@ -176,7 +218,7 @@ total wall time was not recorded.
 
 On this test, Ẹ̀rí ranked the right original first for 95% (92–97%) of altered copies, against 33% (27–39%) for image
 fingerprints alone. It is weakest on 70% centre crops (87%, 70–95%). For captions and claims it found the right known
-claim for 94% (87–98%) of rewordings, and for 88% (64–96%) of those in Nigerian Pidgin. One of 174 unrelated images got a
+claim for 94% (87–98%) of rewordings, and for 88% (64–96%) of those in Nigerian Pidgin. Two of 175 unrelated images got a
 wrong `strong`, so a person must check every match.
 
 The tests are small and the copies and rewordings are synthetic, so real results could differ. Next steps: a test on
